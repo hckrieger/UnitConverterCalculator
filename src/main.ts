@@ -29,7 +29,7 @@ window.addEventListener('load', () => {
     document.querySelectorAll('input[name="stackType"]');
     ChangeStackTypeName();
     radios.forEach(radio => {
-        radio.addEventListener('change', (event) => {
+        radio.addEventListener('change', () => {
             ChangeStackTypeName();
         });
     });

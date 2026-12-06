@@ -4,11 +4,9 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Backend Unit Converter</title>
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
-              rel="stylesheet"
-              integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-              crossorigin="anonymous">
-        <link rel="stylesheet" href="styles.css" />
+        <link href="/src/bootstrap/css/bootstrap.min.css" 
+              rel="stylesheet">
+        <link rel="stylesheet" href="/src/styles.css" />
     </head>
     <body class="container-md mt-2" style="background-color: rgb(218, 218, 218);">
         <script> var exports = {}; </script>
@@ -21,7 +19,7 @@
                 <div class="row">
                     <div class="mb-1 col-md-6">
                         <label for="dispatchId" class="form-label text-dark">ID:</label>
-                        <input type="number" class="form-control" id="dispatchId" value="8"/>
+                        <input type="number" class="form-control" id="dispatchId"/>
                         <ul id="dispatchIdErrors" class="formErrorList">
                         </ul>
                     </div>
@@ -44,25 +42,25 @@
 
                 <div class="mb-1">
                     <label for="totalQty" class="form-label text-dark">Total Quantity:</label>
-                    <input type="number" class="form-control" id="totalQty" value="17865"/>
+                    <input type="number" class="form-control" id="totalQty"/>
                     <ul id="totalQtyErrors" class="formErrorList">
                     </ul>
                 </div>
                 <div class="mb-1">
                     <label for="liftQty" class="form-label text-dark" id="stackQtyLabel">Lift Quantity:</label>
-                    <input type="number" class="form-control" id="liftQty" value="54" />
+                    <input type="number" class="form-control" id="liftQty" />
                     <ul id="liftQtyErrors" class="formErrorList">
                     </ul>
                 </div>
                 <div class="mb-1">
                     <label for="liftsInLayer" class="form-label text-dark" id="stacksInLayerLabel">Lifts in Layer:</label>
-                    <input type="number" class="form-control" id="liftsInLayer" value="16"/>
+                    <input type="number" class="form-control" id="liftsInLayer"/>
                     <ul id="liftsInLayerErrors" class="formErrorList">
                     </ul>
                 </div>
                 <div class="mb-1">
                     <label for="layersOnSkid" class="form-label text-dark">Layers on Skid:</label>
-                    <input type="number" class="form-control" id="layersOnSkid" value="4"/>
+                    <input type="number" class="form-control" id="layersOnSkid"/>
                     <ul id="layersOnSkidErrors" class="formErrorList">
                     </ul>
                 </div>
@@ -97,7 +95,7 @@
 
     </body>
     
-    <script src="../dist/app.js"></script>
+    <script type="module" src="/src/main.ts"></script>
     
-    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script type="module" src="/src/bootstrap/js/bootstrap.bundle.min.js"></script>
 </html>
