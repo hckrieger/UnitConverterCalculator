@@ -193,7 +193,7 @@ function AddDataToTable(data: CalculationData) {
     
     let fullSkidsNamePlural: string = (data.fullSkids === 1) ? "Skid" : "Skids";
     let layersNamePlural: string = (data.leftoverLayers === 1) ? "Layer": "Layers";
-    let liftsNamePlural: string = (data.leftoverLifts) ? "Lift" : "Lifts";
+    let liftsNamePlural: string = (data.leftoverLifts === 1) ? "Lift" : "Lifts";
     let booksNamePlural: string = (data.leftoverBooks === 1) ? "Book" : "Books"; 
 
     let coreInfo: string = `<div class='quickInfo'>
