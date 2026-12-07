@@ -1,58 +1,10 @@
 const calcDataBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("calcDataBtn");
 const tbody: HTMLTableElement = getElementByType<HTMLTableElement>("dataTableBody");
 
-enum StackType {
-    StackDown = 'Stack Down',
-    CartonPack = 'Carton Pack'
-}
-
-const getSelectedStackType = (name: string): StackType | undefined => {
-    const value = getSelectedValue(name);
-    return value as StackType
-};
-
-const getSelectedValue = (name: string): string | undefined => {
-    const options: NodeListOf<HTMLInputElement> = 
-    document.querySelectorAll(`input[name="${name}"]`);
-    for (const option of options)
-    {
-        if (option.checked)
-        {
-            return option.value;
-        }
-    }
-    return undefined;
-}
-
-window.addEventListener('load', () => {
-    const radios: NodeListOf<HTMLInputElement> =
-    document.querySelectorAll('input[name="stackType"]');
-    ChangeStackTypeName();
-    radios.forEach(radio => {
-        radio.addEventListener('change', () => {
-            ChangeStackTypeName();
-        });
-    });
-});
-
-function ChangeStackTypeName(): void {
-    if (getSelectedStackType('stackType') === StackType.CartonPack)
-    {
-        getElementByType<HTMLTableElement>("stackQtyLabel").textContent = "Carton Quantity:";
-        getElementByType<HTMLTableElement>("stacksInLayerLabel").textContent = "Cartons In Layer:";
-    } else if (getSelectedStackType('stackType') === StackType.StackDown)
-    {
-        getElementByType<HTMLTableElement>("stackQtyLabel").textContent = "Lift Quantity:";
-        getElementByType<HTMLTableElement>("stacksInLayerLabel").textContent = "Lifts In Layer:";
-    }
-}
-
 interface CalculationData
 {
-    id: number,
     total: number;
         //Core Info
-    stackType: string;
     fullSkids: number;
     leftoverLayers: number;
     leftoverLifts: number;
@@ -92,13 +44,11 @@ calcDataBtn.addEventListener('click', e => {
     }
 });
 
-let dispatchIdErrorUl = getElementByType<HTMLUListElement>("dispatchIdErrors");
 let totalQtyErrorUl = getElementByType<HTMLUListElement>("totalQtyErrors");
 let liftQtyErrorUl = getElementByType<HTMLUListElement>("liftQtyErrors");
 let liftsInLayerErrorUl = getElementByType<HTMLUListElement>("liftsInLayerErrors");
 let layersOnSkidErrorUl = getElementByType<HTMLUListElement>("layersOnSkidErrors");
 
-let dispatchIdInput = getElementByType<HTMLInputElement>("dispatchId");
 let totalQtyInput = getElementByType<HTMLInputElement>("totalQty");
 let liftQtyInput = getElementByType<HTMLInputElement>("liftQty");
 let liftsInLayerInput = getElementByType<HTMLInputElement>("liftsInLayer");
@@ -106,13 +56,11 @@ let layersOnSkidInput = getElementByType<HTMLInputElement>("layersOnSkid");
 
 function ClearCalcInputErrors(): void 
 {
-    dispatchIdErrorUl.innerHTML = "";
     totalQtyErrorUl.innerHTML = "";
     liftQtyErrorUl.innerHTML = "";
     liftsInLayerErrorUl.innerHTML = "";
     layersOnSkidErrorUl.innerHTML = "";
 
-    dispatchIdInput.classList.remove("is-invalid");
     totalQtyInput.classList.remove("is-invalid");
     liftQtyInput.classList.remove("is-invalid");
     liftsInLayerInput.classList.remove("is-invalid");
@@ -124,14 +72,6 @@ function AnyCalcInputEmpty(): boolean
 
     let errors: number = 0;
     let emptyErrorMessage: string = "Value must not be empty";
-
-   
-    if (!dispatchIdInput.value)
-    {
-        errors++;
-        dispatchIdInput.classList.add("is-invalid");
-        attachChildContent(dispatchIdErrorUl, "li", "textContent", emptyErrorMessage);
-    } 
 
     if (!totalQtyInput.value)
     {
@@ -170,14 +110,6 @@ function AnyCalcInputEmpty(): boolean
 function ValidateCalcData(data: CalculationData): boolean 
 {
     let errors: number = 0;
-
-    if (data.id > 999 || data.id < 0)
-    {
-        attachChildContent(dispatchIdErrorUl, "li", "textContent", "value must be within 0-999")
-        dispatchIdInput.classList.add("is-invalid");
-        errors++;
-        
-    }
 
     if (data.total < 100 || data.total > 1000000)
     {
@@ -258,24 +190,10 @@ function AddDataToTable(data: CalculationData) {
     let tr = document.createElement("tr");
     tbody.appendChild(tr);
 
-    let th = document.createElement("th");
-    th.setAttribute("scope", "row");
-    th.innerHTML = data.id.toString();
-    tr.appendChild(th);
-
-    let stackTypeNamePlural = (stackType: string, quantity: number): string | null => {
-        if (stackType === "Carton Pack")
-            return (quantity === 1) ? "Carton" : "Cartons";
-        else if (stackType === "Stack Down")
-            return (quantity === 1) ? "Lift" : "Lifts";
-
-        return null;
-    }
-
     
     let fullSkidsNamePlural: string = (data.fullSkids === 1) ? "Skid" : "Skids";
     let layersNamePlural: string = (data.leftoverLayers === 1) ? "Layer": "Layers";
-    let liftsNamePlural: string = stackTypeNamePlural(data.stackType, data.leftoverLifts) as string;
+    let liftsNamePlural: string = (data.leftoverLifts) ? "Lift" : "Lifts";
     let booksNamePlural: string = (data.leftoverBooks === 1) ? "Book" : "Books"; 
 
     let coreInfo: string = `<div class='quickInfo'>
@@ -286,7 +204,6 @@ function AddDataToTable(data: CalculationData) {
                             </div>`;
 
 
-    //attachChildContent(tr, "td", "textContent", data.id.toString());
     attachChildContent(tr, "td", "innerHTML", coreInfo);
     attachChildContent(tr, "td", "textContent", data.liftQty.toString());
     attachChildContent(tr, "td", "textContent", data.liftsInLayer.toString());
@@ -316,12 +233,6 @@ function AddDataToTable(data: CalculationData) {
 
 function CalculateData() : CalculationData
 {
-    let dispatchId : number = Number(getElementByType<HTMLInputElement>("dispatchId").value);
-    let stackDownRadioElement : HTMLInputElement = getElementByType<HTMLInputElement>("stackDownRadio");
-    let cartonPackRadioElement : HTMLInputElement = getElementByType<HTMLInputElement>("cartonPackRadio");
-    let stackType : string = (stackDownRadioElement.checked) ? stackDownRadioElement.value : cartonPackRadioElement.value;
-
-
     let totalQtyValue = getElementByType<HTMLInputElement>("totalQty").value;
 
     let totalQty : number = Number(totalQtyValue);
@@ -345,9 +256,7 @@ function CalculateData() : CalculationData
     let leftoverBooks: number = partialLayerQtyOnPartialSkid - (liftQty * leftoverLifts);
     
     let data: CalculationData = {
-        id: dispatchId, 
         total: totalQty, 
-        stackType: stackType,
         fullSkids: fullSkids, 
         leftoverLayers: leftoverLayers, 
         leftoverLifts: leftoverLifts,
