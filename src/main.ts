@@ -46,8 +46,10 @@ calcDataBtn.addEventListener('click', e => {
     }
 });
 
-calcClearBtn.addEventListener('click', () => {
+calcClearBtn.addEventListener('click', e => {
+    e.preventDefault();
     calcForm.reset();
+    getElementByType<HTMLElement>("calcDisplaySection").style.display = "none";
 });
 
 let totalQtyErrorUl = getElementByType<HTMLUListElement>("totalQtyErrors");
