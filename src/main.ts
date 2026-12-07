@@ -1,4 +1,6 @@
+const calcForm: HTMLFormElement = getElementByType<HTMLFormElement>("calcForm");
 const calcDataBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("calcDataBtn");
+const calcClearBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("calcClearBtn")
 const tbody: HTMLTableElement = getElementByType<HTMLTableElement>("dataTableBody");
 
 interface CalculationData
@@ -42,6 +44,10 @@ calcDataBtn.addEventListener('click', e => {
     } else{
         getElementByType<HTMLElement>("calcDisplaySection").style.display = "none";
     }
+});
+
+calcClearBtn.addEventListener('click', () => {
+    calcForm.reset();
 });
 
 let totalQtyErrorUl = getElementByType<HTMLUListElement>("totalQtyErrors");
