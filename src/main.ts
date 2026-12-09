@@ -50,6 +50,7 @@ calcClearBtn.addEventListener('click', e => {
     e.preventDefault();
     calcForm.reset();
     getElementByType<HTMLElement>("calcDisplaySection").style.display = "none";
+    ClearCalcInputErrors();
 });
 
 let totalQtyErrorUl = getElementByType<HTMLUListElement>("totalQtyErrors");
