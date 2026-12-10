@@ -3,6 +3,23 @@ const calcDataBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("calc
 const calcClearBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("calcClearBtn")
 const tbody: HTMLTableElement = getElementByType<HTMLTableElement>("dataTableBody");
 
+let totalQtyInput = getElementByType<HTMLInputElement>("totalQty");
+let liftQtyInput = getElementByType<HTMLInputElement>("liftQty");
+let liftsInLayerInput = getElementByType<HTMLInputElement>("liftsInLayer");
+let layersOnSkidInput = getElementByType<HTMLInputElement>("layersOnSkid");
+
+
+const essentialInputList: HTMLInputElement[] = [totalQtyInput, liftQtyInput, liftsInLayerInput, layersOnSkidInput];
+
+for (let i = 0; i < essentialInputList.length; i++)
+{
+    if (i > 0 )
+    {
+        let essentialInput: HTMLInputElement = essentialInputList[i] as HTMLInputElement;
+        essentialInput.disabled = true;
+    }
+}
+
 interface CalculationData
 {
     total: number;
@@ -26,8 +43,7 @@ calcDataBtn.addEventListener('click', e => {
     e.preventDefault() 
     ClearCalcInputErrors();
 
-    if (!AnyCalcInputEmpty())
-    {
+ 
         let calculationData: CalculationData = CalculateData();
         
         if (ValidateCalcData(calculationData))
@@ -41,9 +57,7 @@ calcDataBtn.addEventListener('click', e => {
         else
             getElementByType<HTMLElement>("calcDisplaySection").style.display = "none";
         
-    } else{
-        getElementByType<HTMLElement>("calcDisplaySection").style.display = "none";
-    }
+
 });
 
 calcClearBtn.addEventListener('click', e => {
@@ -58,10 +72,7 @@ let liftQtyErrorUl = getElementByType<HTMLUListElement>("liftQtyErrors");
 let liftsInLayerErrorUl = getElementByType<HTMLUListElement>("liftsInLayerErrors");
 let layersOnSkidErrorUl = getElementByType<HTMLUListElement>("layersOnSkidErrors");
 
-let totalQtyInput = getElementByType<HTMLInputElement>("totalQty");
-let liftQtyInput = getElementByType<HTMLInputElement>("liftQty");
-let liftsInLayerInput = getElementByType<HTMLInputElement>("liftsInLayer");
-let layersOnSkidInput = getElementByType<HTMLInputElement>("layersOnSkid");
+
 
 function ClearCalcInputErrors(): void 
 {
@@ -114,6 +125,10 @@ function AnyCalcInputEmpty(): boolean
         return true; 
 
     return false;
+}
+
+function StackAccessInputData()
+{
 }
 
 function ValidateCalcData(data: CalculationData): boolean 
