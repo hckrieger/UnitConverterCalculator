@@ -8,11 +8,6 @@ let liftQtyInput = getElementByType<HTMLInputElement>("liftQty");
 let liftsInLayerInput = getElementByType<HTMLInputElement>("liftsInLayer");
 let layersOnSkidInput = getElementByType<HTMLInputElement>("layersOnSkid");
 
-
-//const essentialInputList: HTMLInputElement[] = [totalQtyInput, liftQtyInput, liftsInLayerInput, layersOnSkidInput];
-
-
-
 interface CalculationData
 {
     total: number;
@@ -31,13 +26,10 @@ interface CalculationData
     partialSkidQty: number;
 }
 
-
-
 calcDataBtn.addEventListener('click', e => {
     e.preventDefault() 
     ClearCalcInputErrors();
 
-    //StackAccessInputData();
     if (!AnyCalcInputEmpty())
     {
         let calculationData: CalculationData = CalculateData();
@@ -53,9 +45,6 @@ calcDataBtn.addEventListener('click', e => {
         else
             getElementByType<HTMLElement>("calcDisplaySection").style.display = "none";
     }
-
-        
-
 });
 
 calcClearBtn.addEventListener('click', e => {
@@ -70,8 +59,6 @@ let totalQtyErrorUl = getElementByType<HTMLUListElement>("totalQtyErrors");
 let liftQtyErrorUl = getElementByType<HTMLUListElement>("liftQtyErrors");
 let liftsInLayerErrorUl = getElementByType<HTMLUListElement>("liftsInLayerErrors");
 let layersOnSkidErrorUl = getElementByType<HTMLUListElement>("layersOnSkidErrors");
-
-
 
 function ClearCalcInputErrors(): void 
 {
@@ -98,27 +85,6 @@ function AnyCalcInputEmpty(): boolean
         totalQtyInput.classList.add("is-invalid");
         attachChildContent(totalQtyErrorUl, "li", "textContent", emptyErrorMessage);
     }
-
-    // if (!liftQtyInput.value)
-    // {
-    //     errors++;
-    //     liftQtyInput.classList.add("is-invalid");
-    //     attachChildContent(liftQtyErrorUl, "li", "textContent", emptyErrorMessage);
-    // }
-
-    // if (!liftsInLayerInput.value)
-    // {
-    //     errors++;
-    //     liftsInLayerInput.classList.add("is-invalid");
-    //     attachChildContent(liftsInLayerErrorUl, "li", "textContent", emptyErrorMessage);
-    // }
-
-    // if (!layersOnSkidInput.value)
-    // {
-    //     errors++;
-    //     layersOnSkidInput.classList.add("is-invalid");
-    //     attachChildContent(layersOnSkidErrorUl, "li", "textContent", emptyErrorMessage);
-    // }
 
     if (errors > 0)
         return true; 
