@@ -174,7 +174,7 @@ function ValidateCalcData(data: CalculationData): boolean
 
     if (!liftQtyInput.value && (liftsInLayerInput.value || layersOnSkidInput.value))
     {
-        attachChildContent(liftQtyErrorUl, "li", "textContent", "value can't be empty if inputs below aren't");
+        attachChildContent(liftQtyErrorUl, "li", "textContent", "value can't be empty if any inputs below are not empty");
         liftQtyInput.classList.add("is-invalid");
         errors++;       
     }
@@ -182,7 +182,7 @@ function ValidateCalcData(data: CalculationData): boolean
     if (!liftsInLayerInput.value && layersOnSkidInput.value)
     {
         liftsInLayerInput.classList.add("is-invalid");
-        attachChildContent(liftsInLayerErrorUl, "li", "textContent", "value can't be empty in input below isn't");
+        attachChildContent(liftsInLayerErrorUl, "li", "textContent", "value can't be empty if input below is not empty");
         errors++        
     }
     
