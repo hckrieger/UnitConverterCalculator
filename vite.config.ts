@@ -5,5 +5,5 @@ export default defineConfig({
   plugins: [singleFileOffline()],
   build: {
     sourcemap: true,
-  },
+  }
 })

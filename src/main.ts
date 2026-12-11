@@ -9,16 +9,9 @@ let liftsInLayerInput = getElementByType<HTMLInputElement>("liftsInLayer");
 let layersOnSkidInput = getElementByType<HTMLInputElement>("layersOnSkid");
 
 
-const essentialInputList: HTMLInputElement[] = [totalQtyInput, liftQtyInput, liftsInLayerInput, layersOnSkidInput];
+//const essentialInputList: HTMLInputElement[] = [totalQtyInput, liftQtyInput, liftsInLayerInput, layersOnSkidInput];
 
-for (let i = 0; i < essentialInputList.length; i++)
-{
-    if (i > 0 )
-    {
-        let essentialInput: HTMLInputElement = essentialInputList[i] as HTMLInputElement;
-        essentialInput.disabled = true;
-    }
-}
+
 
 interface CalculationData
 {
@@ -39,11 +32,14 @@ interface CalculationData
 }
 
 
+
 calcDataBtn.addEventListener('click', e => {
     e.preventDefault() 
     ClearCalcInputErrors();
 
- 
+    //StackAccessInputData();
+    if (!AnyCalcInputEmpty())
+    {
         let calculationData: CalculationData = CalculateData();
         
         if (ValidateCalcData(calculationData))
@@ -56,6 +52,8 @@ calcDataBtn.addEventListener('click', e => {
         }
         else
             getElementByType<HTMLElement>("calcDisplaySection").style.display = "none";
+    }
+
         
 
 });
@@ -65,6 +63,7 @@ calcClearBtn.addEventListener('click', e => {
     calcForm.reset();
     getElementByType<HTMLElement>("calcDisplaySection").style.display = "none";
     ClearCalcInputErrors();
+
 });
 
 let totalQtyErrorUl = getElementByType<HTMLUListElement>("totalQtyErrors");
@@ -93,42 +92,38 @@ function AnyCalcInputEmpty(): boolean
     let errors: number = 0;
     let emptyErrorMessage: string = "Value must not be empty";
 
-    if (!totalQtyInput.value)
+    if (!totalQtyInput.value )
     {
         errors++;
         totalQtyInput.classList.add("is-invalid");
         attachChildContent(totalQtyErrorUl, "li", "textContent", emptyErrorMessage);
     }
 
-    if (!liftQtyInput.value)
-    {
-        errors++;
-        liftQtyInput.classList.add("is-invalid");
-        attachChildContent(liftQtyErrorUl, "li", "textContent", emptyErrorMessage);
-    }
+    // if (!liftQtyInput.value)
+    // {
+    //     errors++;
+    //     liftQtyInput.classList.add("is-invalid");
+    //     attachChildContent(liftQtyErrorUl, "li", "textContent", emptyErrorMessage);
+    // }
 
-    if (!liftsInLayerInput.value)
-    {
-        errors++;
-        liftsInLayerInput.classList.add("is-invalid");
-        attachChildContent(liftsInLayerErrorUl, "li", "textContent", emptyErrorMessage);
-    }
+    // if (!liftsInLayerInput.value)
+    // {
+    //     errors++;
+    //     liftsInLayerInput.classList.add("is-invalid");
+    //     attachChildContent(liftsInLayerErrorUl, "li", "textContent", emptyErrorMessage);
+    // }
 
-    if (!layersOnSkidInput.value)
-    {
-        errors++;
-        layersOnSkidInput.classList.add("is-invalid");
-        attachChildContent(layersOnSkidErrorUl, "li", "textContent", emptyErrorMessage);
-    }
+    // if (!layersOnSkidInput.value)
+    // {
+    //     errors++;
+    //     layersOnSkidInput.classList.add("is-invalid");
+    //     attachChildContent(layersOnSkidErrorUl, "li", "textContent", emptyErrorMessage);
+    // }
 
     if (errors > 0)
         return true; 
 
     return false;
-}
-
-function StackAccessInputData()
-{
 }
 
 function ValidateCalcData(data: CalculationData): boolean 
@@ -142,21 +137,21 @@ function ValidateCalcData(data: CalculationData): boolean
         errors++;
     }
 
-    if (data.liftQty > 200 || data.liftQty < 1)
+    if (liftQtyInput.value && (data.liftQty > 200 || data.liftQty < 1))
     {
         attachChildContent(liftQtyErrorUl, "li", "textContent", "value must be within 1-200");
         liftQtyInput.classList.add("is-invalid");
         errors++;
     }
         
-    if (data.liftsInLayer < 6 || data.liftsInLayer > 64)
+    if (liftsInLayerInput.value && (data.liftsInLayer < 6 || data.liftsInLayer > 64))
     {
         liftsInLayerInput.classList.add("is-invalid");
         attachChildContent(liftsInLayerErrorUl, "li", "textContent", "value must be within 6-64");
         errors++
     }
         
-    if (data.layersOnSkid > 32 || data.layersOnSkid < 1)
+    if (layersOnSkidInput.value && (data.layersOnSkid > 32 || data.layersOnSkid < 1))
     {
         layersOnSkidInput.classList.add("is-invalid");
         attachChildContent(layersOnSkidErrorUl, "li", "textContent", "value must within 1-32");
@@ -175,6 +170,20 @@ function ValidateCalcData(data: CalculationData): boolean
         liftQtyErrorUl.classList.add("is-valid");
         attachChildContent(liftQtyErrorUl, "li", "textContent", "value can't be greater than total");
         errors++;
+    }
+
+    if (!liftQtyInput.value && (liftsInLayerInput.value || layersOnSkidInput.value))
+    {
+        attachChildContent(liftQtyErrorUl, "li", "textContent", "value can't be empty if inputs below aren't");
+        liftQtyInput.classList.add("is-invalid");
+        errors++;       
+    }
+
+    if (!liftsInLayerInput.value && layersOnSkidInput.value)
+    {
+        liftsInLayerInput.classList.add("is-invalid");
+        attachChildContent(liftsInLayerErrorUl, "li", "textContent", "value can't be empty in input below isn't");
+        errors++        
     }
     
     if (errors > 0)
@@ -267,15 +276,15 @@ function CalculateData() : CalculationData
     let layerQty: number = liftQty * liftsInLayer;
     let fullSkidQty: number = layerQty * layersOnSkid;
 
-    let fullSkids: number = Math.floor(totalQty / fullSkidQty);
+    let fullSkids: number = (fullSkidQty > 0) ? Math.floor(totalQty / fullSkidQty) : 0;
 
     let qtyInFullSkids: number = fullSkids * fullSkidQty;
     let qtyInPartialSkid: number = totalQty - qtyInFullSkids;
 
-    let leftoverLayers: number = Math.floor(qtyInPartialSkid / layerQty);
+    let leftoverLayers: number = (layerQty > 0) ? Math.floor(qtyInPartialSkid / layerQty) : 0;
     let partialLayerQtyOnPartialSkid: number = qtyInPartialSkid - (leftoverLayers * layerQty);
 
-    let leftoverLifts: number = Math.floor(partialLayerQtyOnPartialSkid / liftQty);
+    let leftoverLifts: number = (liftQty > 0) ? Math.floor(partialLayerQtyOnPartialSkid / liftQty) : 0;
 
     let leftoverBooks: number = partialLayerQtyOnPartialSkid - (liftQty * leftoverLifts);
     
