@@ -42,7 +42,6 @@ calcDataBtn.addEventListener('click', e => {
                 behavior: 'smooth' // optional: 'auto' for instant scroll
             });
 
-            tbody.scrollLeft = 0; // Reset horizontal scroll position to the left
         }
         else
             getElementByType<HTMLElement>("calcDisplaySection").style.display = "none";
