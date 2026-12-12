@@ -10,7 +10,6 @@
     "dev:debug": "vite --inspect"
   },
   "devDependencies": {
-    "@vituum/vite-plugin-postcss": "^2.0.1",
     "typescript": "~7.0.2",
     "vite": "^8.4.1",
     "vite-plugin-purgecss-updated-v5": "^1.3.0",
