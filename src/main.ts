@@ -191,7 +191,7 @@ function AddDataToTable(data: CalculationData) {  //Add the calculated data to t
     let fullSkidsNamePlural: string = (data.fullSkids === 1) ? "Skid" : "Skids";
     let layersNamePlural: string = (data.leftoverLayers === 1) ? "Layer": "Layers";
     let liftsNamePlural: string = (data.leftoverLifts === 1) ? "Lift" : "Lifts";
-    let booksNamePlural: string = (data.leftoverBooks === 1) ? "Book" : "Books"; 
+    let booksNamePlural: string = (data.leftoverBooks === 1) ? "Unit" : "Units"; 
 
     // Create the HTML for the quick info section to display to the user
     let coreInfo: string = `<div class='quickInfo'>
