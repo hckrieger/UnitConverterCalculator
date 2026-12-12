@@ -5,24 +5,24 @@ const tbody: HTMLTableElement = getElementByType<HTMLTableElement>("dataTableBod
 const calcDisplayTable: HTMLElement = getElementByType<HTMLElement>("calcDisplayTable");
 
 const totalQtyInput: HTMLInputElement = getElementByType<HTMLInputElement>("totalQty");
-const liftQtyInput: HTMLInputElement = getElementByType<HTMLInputElement>("liftQty");
-const liftsInLayerInput: HTMLInputElement = getElementByType<HTMLInputElement>("liftsInLayer");
-const layersOnSkidInput: HTMLInputElement = getElementByType<HTMLInputElement>("layersOnSkid");
+const stackQtyInput: HTMLInputElement = getElementByType<HTMLInputElement>("stackQty");
+const stacksInLayerInput: HTMLInputElement = getElementByType<HTMLInputElement>("stacksInLayer");
+const layersOnPalletInput: HTMLInputElement = getElementByType<HTMLInputElement>("layersOnPallet");
 
 interface CalculationData //Define the structure of the data that will be calculated and displayed to the user
 {
     total: number;
-    fullSkids: number;
+    fullPallets: number;
     leftoverLayers: number;
-    leftoverLifts: number;
+    leftoverStacks: number;
     leftoverBooks: number;
-    liftQty: number;
-    liftsInLayer: number;
+    stackQty: number;
+    stacksInLayer: number;
     layerQty: number;
-    layersOnSkid: number;
-    fullSkidQty: number;
-    qtyInFullSkids: number;
-    partialSkidQty: number;
+    layersOnPallet: number;
+    fullPalletQty: number;
+    qtyInFullPallets: number;
+    partialPalletQty: number;
 }
 
 // Trigger event when user clicks on submit button
@@ -63,21 +63,21 @@ calcClearBtn.addEventListener('click', e => {
 });
 
 let totalQtyErrorUl = getElementByType<HTMLUListElement>("totalQtyErrors");
-let liftQtyErrorUl = getElementByType<HTMLUListElement>("liftQtyErrors");
-let liftsInLayerErrorUl = getElementByType<HTMLUListElement>("liftsInLayerErrors");
-let layersOnSkidErrorUl = getElementByType<HTMLUListElement>("layersOnSkidErrors");
+let stackQtyErrorUl = getElementByType<HTMLUListElement>("stackQtyErrors");
+let stacksInLayerErrorUl = getElementByType<HTMLUListElement>("stacksInLayerErrors");
+let layersOnPalletErrorUl = getElementByType<HTMLUListElement>("layersOnPalletErrors");
 
 function ClearCalcInputErrors(): void  //Clear any previous errors before validating new input
 {
     totalQtyErrorUl.innerHTML = "";
-    liftQtyErrorUl.innerHTML = "";
-    liftsInLayerErrorUl.innerHTML = "";
-    layersOnSkidErrorUl.innerHTML = "";
+    stackQtyErrorUl.innerHTML = "";
+    stacksInLayerErrorUl.innerHTML = "";
+    layersOnPalletErrorUl.innerHTML = "";
 
     totalQtyInput.classList.remove("is-invalid");
-    liftQtyInput.classList.remove("is-invalid");
-    liftsInLayerInput.classList.remove("is-invalid");
-    layersOnSkidInput.classList.remove("is-invalid");
+    stackQtyInput.classList.remove("is-invalid");
+    stacksInLayerInput.classList.remove("is-invalid");
+    layersOnPalletInput.classList.remove("is-invalid");
 }
 
 function ValidateCalcData(data: CalculationData): boolean //Validate the data and return true if valid, false if invalid
@@ -98,24 +98,24 @@ function ValidateCalcData(data: CalculationData): boolean //Validate the data an
         errors++;
     }
 
-    if (liftQtyInput.value && (data.liftQty > 200 || data.liftQty < 1)) //Check if lift quantity input is within the range of 1-200
+    if (stackQtyInput.value && (data.stackQty > 200 || data.stackQty < 1)) //Check if stack quantity input is within the range of 1-200
     {
-        attachChildContent(liftQtyErrorUl, "li", "textContent", "value must be within 1-200");
-        liftQtyInput.classList.add("is-invalid");
+        attachChildContent(stackQtyErrorUl, "li", "textContent", "value must be within 1-200");
+        stackQtyInput.classList.add("is-invalid");
         errors++;
     }
         
-    if (liftsInLayerInput.value && (data.liftsInLayer < 6 || data.liftsInLayer > 64)) //Check if lifts in layer input is within the range of 6-64
+    if (stacksInLayerInput.value && (data.stacksInLayer < 6 || data.stacksInLayer > 64)) //Check if stacks in layer input is within the range of 6-64
     {
-        liftsInLayerInput.classList.add("is-invalid");
-        attachChildContent(liftsInLayerErrorUl, "li", "textContent", "value must be within 6-64");
+        stacksInLayerInput.classList.add("is-invalid");
+        attachChildContent(stacksInLayerErrorUl, "li", "textContent", "value must be within 6-64");
         errors++
     }
         
-    if (layersOnSkidInput.value && (data.layersOnSkid > 32 || data.layersOnSkid < 1)) //Check if layers on skid input is within the range of 1-32
+    if (layersOnPalletInput.value && (data.layersOnPallet > 32 || data.layersOnPallet < 1)) //Check if layers on pallet input is within the range of 1-32
     {
-        layersOnSkidInput.classList.add("is-invalid");
-        attachChildContent(layersOnSkidErrorUl, "li", "textContent", "value must within 1-32");
+        layersOnPalletInput.classList.add("is-invalid");
+        attachChildContent(layersOnPalletErrorUl, "li", "textContent", "value must within 1-32");
         errors++;
     }
 
@@ -126,24 +126,24 @@ function ValidateCalcData(data: CalculationData): boolean //Validate the data an
         errors++;
     }
         
-    if (data.liftQty > data.total) //Check if lift quantity is greater than total quantity
+    if (data.stackQty > data.total) //Check if stack quantity is greater than total quantity
     {
-        liftQtyErrorUl.classList.add("is-valid");
-        attachChildContent(liftQtyErrorUl, "li", "textContent", "value can't be greater than total");
+        stackQtyErrorUl.classList.add("is-valid");
+        attachChildContent(stackQtyErrorUl, "li", "textContent", "value can't be greater than total");
         errors++;
     }
 
-    if (!liftQtyInput.value && (liftsInLayerInput.value || layersOnSkidInput.value)) //Check if lift quantity input is empty and lifts in layer or layers on skid input is not empty
+    if (!stackQtyInput.value && (stacksInLayerInput.value || layersOnPalletInput.value)) //Check if stack quantity input is empty and stacks in layer or layers on pallet input is not empty
     {
-        attachChildContent(liftQtyErrorUl, "li", "textContent", "value can't be empty if any inputs below are not empty");
-        liftQtyInput.classList.add("is-invalid");
+        attachChildContent(stackQtyErrorUl, "li", "textContent", "value can't be empty if any inputs below are not empty");
+        stackQtyInput.classList.add("is-invalid");
         errors++;       
     }
 
-    if (!liftsInLayerInput.value && layersOnSkidInput.value) //Check if lifts in layer input is empty and layers on skid input is not empty
+    if (!stacksInLayerInput.value && layersOnPalletInput.value) //Check if stacks in layer input is empty and layers on pallet input is not empty
     {
-        attachChildContent(liftsInLayerErrorUl, "li", "textContent", "value can't be empty if input below is not empty");
-        liftsInLayerInput.classList.add("is-invalid");
+        attachChildContent(stacksInLayerErrorUl, "li", "textContent", "value can't be empty if input below is not empty");
+        stacksInLayerInput.classList.add("is-invalid");
         errors++;        
     }
     
@@ -188,41 +188,41 @@ function AddDataToTable(data: CalculationData) {  //Add the calculated data to t
     tbody.appendChild(tr);
 
     // Create the pluralized names for the data to display to the user
-    let fullSkidsNamePlural: string = (data.fullSkids === 1) ? "Skid" : "Skids";
+    let fullPalletsNamePlural: string = (data.fullPallets === 1) ? "Pallet" : "Pallets";
     let layersNamePlural: string = (data.leftoverLayers === 1) ? "Layer": "Layers";
-    let liftsNamePlural: string = (data.leftoverLifts === 1) ? "Lift" : "Lifts";
+    let stacksNamePlural: string = (data.leftoverStacks === 1) ? "Stack" : "Stacks";
     let booksNamePlural: string = (data.leftoverBooks === 1) ? "Unit" : "Units"; 
 
     // Create the HTML for the quick info section to display to the user
     let coreInfo: string = `<div class='quickInfo'>
-                                <div class="quickInfoElement" id="fullSkidsli">${data.fullSkids} ${fullSkidsNamePlural}</div>
+                                <div class="quickInfoElement" id="fullPalletsli">${data.fullPallets} ${fullPalletsNamePlural}</div>
                                 <div class="quickInfoElement" id="leftoverLayersli">${data.leftoverLayers} ${layersNamePlural}</div>
-                                <div class="quickInfoElement" id="leftoverLiftsli">${data.leftoverLifts} ${liftsNamePlural}</div>
+                                <div class="quickInfoElement" id="leftoverStacksli">${data.leftoverStacks} ${stacksNamePlural}</div>
                                 <div class="quickInfoElement" id="leftoverBooksli">${data.leftoverBooks} ${booksNamePlural}</div>
                             </div>`;
 
 
     // Add the data to the table row and display it to the user
     attachChildContent(tr, "td", "innerHTML", coreInfo);
-    attachChildContent(tr, "td", "textContent", data.liftQty.toString());
-    attachChildContent(tr, "td", "textContent", data.liftsInLayer.toString());
+    attachChildContent(tr, "td", "textContent", data.stackQty.toString());
+    attachChildContent(tr, "td", "textContent", data.stacksInLayer.toString());
     attachChildContent(tr, "td", "textContent", data.layerQty.toString());
-    attachChildContent(tr, "td", "textContent", data.layersOnSkid.toString());
-    attachChildContent(tr, "td", "textContent", data.fullSkidQty.toString());
-    attachChildContent(tr, "td", "textContent", data.fullSkids.toString());
-    attachChildContent(tr, "td", "textContent", data.qtyInFullSkids.toString());
-    attachChildContent(tr, "td", "textContent", data.partialSkidQty.toString());
+    attachChildContent(tr, "td", "textContent", data.layersOnPallet.toString());
+    attachChildContent(tr, "td", "textContent", data.fullPalletQty.toString());
+    attachChildContent(tr, "td", "textContent", data.fullPallets.toString());
+    attachChildContent(tr, "td", "textContent", data.qtyInFullPallets.toString());
+    attachChildContent(tr, "td", "textContent", data.partialPalletQty.toString());
     attachChildContent(tr, "td", "textContent", data.total.toString());
 
     // Hide the elements in the quick info section if their values are 0
-    if (data.fullSkids === 0)
-        getElementByType<HTMLElement>("fullSkidsli").style.display = "none";
+    if (data.fullPallets === 0)
+        getElementByType<HTMLElement>("fullPalletsli").style.display = "none";
     
     if (data.leftoverLayers === 0)
         getElementByType<HTMLElement>("leftoverLayersli").style.display = "none";
 
-    if (data.leftoverLifts === 0)
-        getElementByType<HTMLElement>("leftoverLiftsli").style.display = "none";
+    if (data.leftoverStacks === 0)
+        getElementByType<HTMLElement>("leftoverStacksli").style.display = "none";
 
     if (data.leftoverBooks === 0)
         getElementByType<HTMLElement>("leftoverBooksli").style.display = "none";
@@ -230,42 +230,42 @@ function AddDataToTable(data: CalculationData) {  //Add the calculated data to t
 
 function CalculateData() : CalculationData //Calculate the data based on user input and return it as a CalculationData object
 {
-    //This is the mathematical formula for converting the total into the number of full skids, leftover layers, leftover lifts, and leftover books based on the user input for lift quantity, lifts in layer, and layers on skid
+    //This is the mathematical formula for converting the total into the number of full pallets, leftover layers, leftover stacks, and leftover books based on the user input for stack quantity, stacks in layer, and layers on pallet
     let totalQtyValue = getElementByType<HTMLInputElement>("totalQty").value;
 
     let totalQty : number = Number(totalQtyValue);
-    let liftQty : number = Number(getElementByType<HTMLInputElement>("liftQty").value);
-    let liftsInLayer : number = Number(getElementByType<HTMLInputElement>("liftsInLayer").value);
-    let layersOnSkid : number = Number(getElementByType<HTMLInputElement>("layersOnSkid").value);
+    let stackQty : number = Number(getElementByType<HTMLInputElement>("stackQty").value);
+    let stacksInLayer : number = Number(getElementByType<HTMLInputElement>("stacksInLayer").value);
+    let layersOnPallet : number = Number(getElementByType<HTMLInputElement>("layersOnPallet").value);
 
-    let layerQty: number = liftQty * liftsInLayer;
-    let fullSkidQty: number = layerQty * layersOnSkid;
+    let layerQty: number = stackQty * stacksInLayer;
+    let fullPalletQty: number = layerQty * layersOnPallet;
 
-    let fullSkids: number = (fullSkidQty > 0) ? Math.floor(totalQty / fullSkidQty) : 0;
+    let fullPallets: number = (fullPalletQty > 0) ? Math.floor(totalQty / fullPalletQty) : 0;
 
-    let qtyInFullSkids: number = fullSkids * fullSkidQty;
-    let qtyInPartialSkid: number = totalQty - qtyInFullSkids;
+    let qtyInFullPallets: number = fullPallets * fullPalletQty;
+    let qtyInPartialPallet: number = totalQty - qtyInFullPallets;
 
-    let leftoverLayers: number = (layerQty > 0) ? Math.floor(qtyInPartialSkid / layerQty) : 0;
-    let partialLayerQtyOnPartialSkid: number = qtyInPartialSkid - (leftoverLayers * layerQty);
+    let leftoverLayers: number = (layerQty > 0) ? Math.floor(qtyInPartialPallet / layerQty) : 0;
+    let partialLayerQtyOnPartialPallet: number = qtyInPartialPallet - (leftoverLayers * layerQty);
 
-    let leftoverLifts: number = (liftQty > 0) ? Math.floor(partialLayerQtyOnPartialSkid / liftQty) : 0;
+    let leftoverStacks: number = (stackQty > 0) ? Math.floor(partialLayerQtyOnPartialPallet / stackQty) : 0;
 
-    let leftoverBooks: number = partialLayerQtyOnPartialSkid - (liftQty * leftoverLifts);
+    let leftoverBooks: number = partialLayerQtyOnPartialPallet - (stackQty * leftoverStacks);
     
     let data: CalculationData = {
         total: totalQty, 
-        fullSkids: fullSkids, 
+        fullPallets: fullPallets, 
         leftoverLayers: leftoverLayers, 
-        leftoverLifts: leftoverLifts,
+        leftoverStacks: leftoverStacks,
         leftoverBooks: leftoverBooks,
-        liftQty: liftQty,
-        liftsInLayer: liftsInLayer,
+        stackQty: stackQty,
+        stacksInLayer: stacksInLayer,
         layerQty: layerQty,
-        layersOnSkid: layersOnSkid,
-        fullSkidQty: fullSkidQty,
-        qtyInFullSkids: qtyInFullSkids,
-        partialSkidQty: qtyInPartialSkid 
+        layersOnPallet: layersOnPallet,
+        fullPalletQty: fullPalletQty,
+        qtyInFullPallets: qtyInFullPallets,
+        partialPalletQty: qtyInPartialPallet 
     };
     
     return data;
