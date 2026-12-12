@@ -16,22 +16,18 @@ table {
 }
 
 th {
-    font-size: 13px;
+    font-size: 14px;
 }
 
-td, tbody tr > th {
+td {
     font-size: 17px;
-}
-
-
-div.quickInfo {
-    font-weight: bold;
-    margin: 0;
 }
 
 div.quickInfo > div {
     font-weight: bold;
-    margin: 0;
-
+    font-size: 18px;
 }
 
+hr {
+    margin-bottom: 0.5rem;
+}
