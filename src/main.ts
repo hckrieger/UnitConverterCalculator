@@ -3,10 +3,10 @@ const calcDataBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("calc
 const calcClearBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("calcClearBtn")
 const tbody: HTMLTableElement = getElementByType<HTMLTableElement>("dataTableBody");
 
-let totalQtyInput = getElementByType<HTMLInputElement>("totalQty");
-let liftQtyInput = getElementByType<HTMLInputElement>("liftQty");
-let liftsInLayerInput = getElementByType<HTMLInputElement>("liftsInLayer");
-let layersOnSkidInput = getElementByType<HTMLInputElement>("layersOnSkid");
+const totalQtyInput: HTMLInputElement = getElementByType<HTMLInputElement>("totalQty");
+const liftQtyInput: HTMLInputElement = getElementByType<HTMLInputElement>("liftQty");
+const liftsInLayerInput: HTMLInputElement = getElementByType<HTMLInputElement>("liftsInLayer");
+const layersOnSkidInput: HTMLInputElement = getElementByType<HTMLInputElement>("layersOnSkid");
 
 interface CalculationData
 {
@@ -41,6 +41,8 @@ calcDataBtn.addEventListener('click', e => {
                 top: document.body.scrollHeight,
                 behavior: 'smooth' // optional: 'auto' for instant scroll
             });
+
+            tbody.scrollLeft = 0; // Reset horizontal scroll position to the left
         }
         else
             getElementByType<HTMLElement>("calcDisplaySection").style.display = "none";
