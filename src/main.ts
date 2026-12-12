@@ -2,6 +2,7 @@ const calcForm: HTMLFormElement = getElementByType<HTMLFormElement>("calcForm");
 const calcDataBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("calcDataBtn");
 const calcClearBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("calcClearBtn")
 const tbody: HTMLTableElement = getElementByType<HTMLTableElement>("dataTableBody");
+const calcDisplayTable: HTMLElement = getElementByType<HTMLElement>("calcDisplayTable");
 
 const totalQtyInput: HTMLInputElement = getElementByType<HTMLInputElement>("totalQty");
 const liftQtyInput: HTMLInputElement = getElementByType<HTMLInputElement>("liftQty");
@@ -42,6 +43,7 @@ calcDataBtn.addEventListener('click', e => {
                 behavior: 'smooth' // optional: 'auto' for instant scroll
             });
 
+            calcDisplayTable.scrollLeft = 0;
         }
         else
             getElementByType<HTMLElement>("calcDisplaySection").style.display = "none";
