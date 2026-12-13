@@ -49,7 +49,7 @@ This program may be used in any organizational setting to automate the math in c
         * Example: from quickCalc.html to unitConversion.html whichever else (optional).
     * Move the file to whichever folder that you wish and add to favorites or Quick Access.  
 
-## Basic-online release
+### Basic-online release
 * Disclaimer: Has not been tested to run on a web server in production.
 * Go to this repo's [Release](https://github.com/hckrieger/UnitConverterCalculator/releases) and find the choson version of Basic-online to download.
 * Download the quickCalc.zip file under Assets and extract it.
