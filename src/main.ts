@@ -129,7 +129,30 @@ function ValidateCalcData(data: CalculationData): boolean //Validate the data an
     if (data.stackQty > data.total) //Check if stack quantity is greater than total quantity
     {
         stackQtyErrorUl.classList.add("is-valid");
-        attachChildContent(stackQtyErrorUl,
+        attachChildContent(stackQtyErrorUl, "li", "textContent", "value can't be greater than total");
+        errors++;
+    }
+
+    if (!stackQtyInput.value && (stacksInLayerInput.value || layersOnLoadInput.value)) //Check if stack quantity input is empty and stacks in layer or layers on load input is not empty
+    {
+        attachChildContent(stackQtyErrorUl, "li", "textContent", "value can't be empty if any inputs below are not empty");
+        stackQtyInput.classList.add("is-invalid");
+        errors++;       
+    }
+
+    if (!stacksInLayerInput.value && layersOnLoadInput.value) //Check if stacks in layer input is empty and layers on load input is not empty
+    {
+        attachChildContent(stacksInLayerErrorUl, "li", "textContent", "value can't be empty if input below is not empty");
+        stacksInLayerInput.classList.add("is-invalid");
+        errors++;        
+    }
+    
+    //Return false if there are any errors, true if there are no errors
+    if (errors > 0)
+        return false;
+
+    return true;
+}
 
 
 function getElementByType<T>(name : string) : T //Get an element by its ID and cast it to the specified type
