@@ -1,3 +1,6 @@
+import type { CalculationData } from "./data-interfaces";
+import { getElementByType, attachChildContent } from "./utility-functions"
+
 const calcForm: HTMLFormElement = getElementByType<HTMLFormElement>("calcForm");
 const calcDataBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("calcDataBtn");
 const calcClearBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("calcClearBtn")
@@ -8,22 +11,6 @@ const totalQtyInput: HTMLInputElement = getElementByType<HTMLInputElement>("tota
 const stackQtyInput: HTMLInputElement = getElementByType<HTMLInputElement>("stackQty");
 const stacksInLayerInput: HTMLInputElement = getElementByType<HTMLInputElement>("stacksInLayer");
 const layersOnLoadInput: HTMLInputElement = getElementByType<HTMLInputElement>("layersOnLoad");
-
-interface CalculationData //Define the structure of the data that will be calculated and displayed to the user
-{
-    total: number;
-    fullLoads: number;
-    leftoverLayers: number;
-    leftoverStacks: number;
-    leftoverUnits: number;
-    stackQty: number;
-    stacksInLayer: number;
-    layerQty: number;
-    layersOnLoad: number;
-    fullLoadQty: number;
-    qtyInFullLoads: number;
-    partialLoadQty: number;
-}
 
 // Trigger event when user clicks on submit button
 calcDataBtn.addEventListener('click', e => {
@@ -55,10 +42,8 @@ calcClearBtn.addEventListener('click', e => {
     e.preventDefault();
     // Clear the form and hide the table when the user clicks on the clear button
     ClearCalcInputErrors();
-    tbody.innerHTML = "";
     calcForm.reset();
     getElementByType<HTMLElement>("calcDisplaySection").style.display = "none";
-    ClearCalcInputErrors();
 
 });
 
@@ -155,24 +140,7 @@ function ValidateCalcData(data: CalculationData): boolean //Validate the data an
 }
 
 
-function getElementByType<T>(name : string) : T //Get an element by its ID and cast it to the specified type
-{
-    return document.getElementById(name) as T;
-}
 
-//Create a child element with the specified tag and content, and append it to the parent element
-function attachChildContent(parentElement: HTMLElement, childTag: string, assignmentType: "textContent" | "innerHTML", content: string) : HTMLElement
-{
-    let tag = document.createElement(childTag);
-
-    if (assignmentType == "textContent")
-        tag.textContent = content;
-    else 
-        tag.innerHTML = content;
-    
-    parentElement.appendChild(tag);
-    return tag;
-}
 
 
 function AddDataToTable(data: CalculationData) {  //Add the calculated data to the table and display it to the user
@@ -269,6 +237,9 @@ function CalculateData() : CalculationData //Calculate the data based on user in
     
     return data;
 }
+
+
+
 
 
 
