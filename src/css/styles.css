@@ -33,3 +33,10 @@ div.quickInfo > div {
 hr {
     margin-bottom: 0.5rem;
 }
+
+nav ul {
+    background-color: darkgray;
+    width: fit-content; 
+    border-radius: 7px;
+    border: 1px solid gray;
+}
