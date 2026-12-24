@@ -12,8 +12,6 @@ let calcTypeFromParams: string | null = url.searchParams.get("calcType");
 // let currentJobNameFromParams: string | null = fullUrl.searchParams.get("jobName");
 // let currentJobNumberFromParams: string | null = fullUrl.searchParams.get("jobNumber");
 
-
-
 let quickCalcBtn: HTMLButtonElement | undefined = getElementByType<HTMLButtonElement>("quickCalcBtn");
 let jobCalcBtn: HTMLButtonElement | undefined = getElementByType< HTMLButtonElement>("jobCalcBtn");
 
@@ -24,9 +22,6 @@ for (let i = 0; i < btns.length; i++)
 {
     CalcModeSelect(btns[i]);
 }
-
-
-
 
 function CalcModeSelect(selectedBtn: HTMLButtonElement | undefined)
 {
@@ -40,7 +35,6 @@ function CalcModeSelect(selectedBtn: HTMLButtonElement | undefined)
 
     });
 }
-
 
 window.addEventListener('load', e => {
     e.preventDefault();
@@ -68,6 +62,25 @@ window.addEventListener('load', e => {
 
 });
 
+let calcInputSection: HTMLElement = getElementByType<HTMLElement>("calcInputSection");
+let jobsSection: HTMLElement = getElementByType<HTMLElement>("jobsSection");
+if (calcTypeFromParams === CalcType.JobCalc)
+{
+    jobsSection.style.display = "block";
+    calcInputSection.style.display = "none";
+
+} else {
+    jobsSection.style.display = "none";
+}
+
+let addJobBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("addJobBtn");
+
+let jobsFormSection: HTMLElement = getElementByType<HTMLElement>("jobsFormSection");
+addJobBtn.addEventListener('click', e => {
+    e.preventDefault();
+    jobsFormSection.style.display = "block";
+    
+})
 
 function getCalcType() : CalcType
 {
