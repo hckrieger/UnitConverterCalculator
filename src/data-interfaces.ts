@@ -21,3 +21,4 @@ export interface JobData
     jobNumber: number;
     calculations: CalculationData[]
 }
+

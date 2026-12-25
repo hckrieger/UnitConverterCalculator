@@ -1,5 +1,6 @@
-import { CalculationLogic } from "./calculate.ts"
-import { getElementByType } from "./utility-functions.ts"
+import { CalculationLogic } from "./calculate.ts";
+import { getElementByType } from "./utility-functions.ts";
+import { JobManagement } from "./job-management.ts";
 
 export enum CalcType
 {
@@ -64,23 +65,16 @@ window.addEventListener('load', e => {
 
 let calcInputSection: HTMLElement = getElementByType<HTMLElement>("calcInputSection");
 let jobsSection: HTMLElement = getElementByType<HTMLElement>("jobsSection");
-if (calcTypeFromParams === CalcType.JobCalc)
+if (getCalcType() === CalcType.JobCalc)
 {
     jobsSection.style.display = "block";
     calcInputSection.style.display = "none";
+    JobManagement();
 
-} else {
+} else if (getCalcType() === CalcType.QuickCalc) {
     jobsSection.style.display = "none";
+    CalculationLogic(getCalcType());
 }
-
-let addJobBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("addJobBtn");
-
-let jobsFormSection: HTMLElement = getElementByType<HTMLElement>("jobsFormSection");
-addJobBtn.addEventListener('click', e => {
-    e.preventDefault();
-    jobsFormSection.style.display = "block";
-    
-})
 
 function getCalcType() : CalcType
 {
@@ -92,5 +86,5 @@ function getCalcType() : CalcType
 }
 
 
-CalculationLogic(getCalcType());
+
 

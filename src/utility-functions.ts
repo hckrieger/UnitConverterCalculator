@@ -16,3 +16,15 @@ export function attachChildContent(parentElement: HTMLElement, childTag: string,
     parentElement.appendChild(tag);
     return tag;
 }
+
+//Webpage demonstrating setItem and getItem shown at....
+// https://www.slingacademy.com/article/using-localstorage-with-typescript-developers-guide/
+
+export function setItem<T>(key: string, value: T): void {
+    localStorage.setItem(key, JSON.stringify(value));
+}
+
+export function getItem<T>(key: string): T | null {
+    const item = localStorage.getItem(key);
+    return item ? JSON.parse(item) as T : null;
+}
