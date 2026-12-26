@@ -1,7 +1,7 @@
 import { CalculationLogic } from "./calculate.ts";
 import { getElementByType } from "./utility-functions.ts";
 import { JobManagement, selectedJob } from "./job-management.ts";
-import type { JobData } from "./data-interfaces.ts";
+
 
 export enum CalcType
 {

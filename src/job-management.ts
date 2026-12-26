@@ -16,7 +16,7 @@ let jobsListDisplay: HTMLElement = getElementByType<HTMLElement>("jobsListDispla
 
 export let selectedJob: JobData | null = null;
 
-let jobs: JobData[] = []; 
+export let jobs: JobData[] = []; 
 
 //localStorage.removeItem("jobData");
 
@@ -85,6 +85,8 @@ export function JobManagement(): void {
 
     selectedJob = jobs.find(j => j.jobNumber === Number(url.searchParams.get("job"))) ?? null;
 }
+
+
 
 
 

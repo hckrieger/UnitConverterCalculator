@@ -1,6 +1,8 @@
-import type { CalculationData } from "./data-interfaces";
-import { getElementByType, attachChildContent } from "./utility-functions"
+import type { CalculationData, JobData } from "./data-interfaces";
+import { getElementByType, attachChildContent, setItem } from "./utility-functions"
 import { CalcType } from "./main";
+import { jobs, selectedJob } from "./job-management";
+
 
 
 
@@ -168,13 +170,13 @@ function CalculateData(calcType: CalcType) : CalculationData //Calculate the dat
 {
     //This is the mathematical formula for converting the total into the number of full loads, leftover layers, leftover stacks, and leftover Units based on the user input for stack quantity, stacks in layer, and layers on load
     
-    let id: number = (calcType === CalcType.JobCalc) ? Number(getElementByType<HTMLInputElement>("calcId").value) : -1;
-    let totalQtyValue = getElementByType<HTMLInputElement>("totalQty").value;
+    let id: number = (calcType === CalcType.JobCalc) ? Number(calcIdInput.value) : -1;
+    let totalQtyValue = totalQtyInput.value;
 
     let totalQty : number = Number(totalQtyValue);
-    let stackQty : number = Number(getElementByType<HTMLInputElement>("stackQty").value);
-    let stacksInLayer : number = Number(getElementByType<HTMLInputElement>("stacksInLayer").value);
-    let layersOnLoad : number = Number(getElementByType<HTMLInputElement>("layersOnLoad").value);
+    let stackQty : number = Number(stackQtyInput.value);
+    let stacksInLayer : number = Number(stacksInLayerInput.value);
+    let layersOnLoad : number = Number(layersOnLoadInput.value);
 
     let layerQty: number = stackQty * stacksInLayer;
     let fullLoadQty: number = layerQty * layersOnLoad;
@@ -218,7 +220,7 @@ function AddDataToTable(data: CalculationData, calcType: CalcType) {  //Add the 
     {
         if (tbody.rows.length > 0)  //If there are any rows in the table, delete the first row to clear previous data
             tbody.deleteRow(0);        
-    }
+    } 
 
 
     // Show the table to the user
@@ -241,24 +243,6 @@ function AddDataToTable(data: CalculationData, calcType: CalcType) {  //Add the 
                                 <div class="quickInfoElement" id="leftoverUnitsli">${data.leftoverUnits} Odd</div>
                             </div>`;
 
-
-    // Add the data to the table row and display it to the user
-    if (calcType === CalcType.JobCalc)
-    {
-        attachChildContent(tr, "td", "innerHTML", "x");
-        attachChildContent(tr, "td", "textContent", calcIdInput.value)
-    }
-    attachChildContent(tr, "td", "innerHTML", coreInfo);
-    attachChildContent(tr, "td", "textContent", data.stackQty.toString());
-    attachChildContent(tr, "td", "textContent", data.stacksInLayer.toString());
-    attachChildContent(tr, "td", "textContent", data.layerQty.toString());
-    attachChildContent(tr, "td", "textContent", data.layersOnLoad.toString());
-    attachChildContent(tr, "td", "textContent", data.fullLoadQty.toString());
-    attachChildContent(tr, "td", "textContent", data.fullLoads.toString());
-    attachChildContent(tr, "td", "textContent", data.qtyInFullLoads.toString());
-    attachChildContent(tr, "td", "textContent", data.partialLoadQty.toString());
-    attachChildContent(tr, "td", "textContent", data.total.toString());
-
     // Hide the elements in the quick info section if their values are 0
     if (data.fullLoads === 0)
         getElementByType<HTMLElement>("fullLoadsli").style.display = "none";
@@ -271,4 +255,61 @@ function AddDataToTable(data: CalculationData, calcType: CalcType) {  //Add the 
 
     if (data.leftoverUnits === 0)
         getElementByType<HTMLElement>("leftoverUnitsli").style.display = "none";
+
+    if (calcType === CalcType.JobCalc && selectedJob !== null)
+    {
+        selectedJob?.calculations.push(data);
+        
+        for (let j = 0; j < jobs.length; j++)
+        {
+            if (jobs[j]?.jobNumber === selectedJob.jobNumber)
+            {
+                jobs[j] = selectedJob;
+                setItem<JobData[]>("jobData", jobs);
+                break;
+            }
+        }
+
+        for (let i = 0; i < selectedJob.calculations.length; i++)
+            AddRow(selectedJob.calculations[i] as CalculationData);
+        
+    } else {
+        AddRow(data);
+    }
+
+    
+
+    function AddRow(data: CalculationData): void {
+        // Add the data to the table row and display it to the user
+        if (calcType === CalcType.JobCalc)
+        {
+            attachChildContent(tr, "td", "textContent", calcIdInput.value)
+        }
+        attachChildContent(tr, "td", "innerHTML", coreInfo);
+        attachChildContent(tr, "td", "textContent", data.stackQty.toString());
+        attachChildContent(tr, "td", "textContent", data.stacksInLayer.toString());
+        attachChildContent(tr, "td", "textContent", data.layerQty.toString());
+        attachChildContent(tr, "td", "textContent", data.layersOnLoad.toString());
+        attachChildContent(tr, "td", "textContent", data.fullLoadQty.toString());
+        attachChildContent(tr, "td", "textContent", data.fullLoads.toString());
+        attachChildContent(tr, "td", "textContent", data.qtyInFullLoads.toString());
+        attachChildContent(tr, "td", "textContent", data.partialLoadQty.toString());
+        attachChildContent(tr, "td", "textContent", data.total.toString());
+    }
+
+
 }
+
+// function readCalcRowsFromJob(): void 
+// {
+//     if (selectedJob !== null)
+//     {
+//         for (let c = 0; c < selectedJob.calculations.length; c++)
+//         {
+//             AddRow(selectedJob.calculations[c] as CalculationData);
+//         }
+//     }
+// }
+
+
+
