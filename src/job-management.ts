@@ -14,6 +14,8 @@ let jobNumberInput: HTMLInputElement = getElementByType<HTMLInputElement>("jobNu
 let jobsList: HTMLUListElement = getElementByType<HTMLUListElement>("jobsList");
 let jobsListDisplay: HTMLElement = getElementByType<HTMLElement>("jobsListDisplay");
 
+export let selectedJob: JobData | null = null;
+
 let jobs: JobData[] = []; 
 
 //localStorage.removeItem("jobData");
@@ -75,14 +77,13 @@ export function JobManagement(): void {
         let job: JobData = { jobName: jobNameInput.value, jobNumber: Number(jobNumberInput.value), calculations: [] }
         jobs?.push(job);
         setItem<JobData[]>("jobData", jobs);
-        
-
-       
+        url.searchParams.set("job", job.jobNumber.toString());
+        window.location.href = url.href;
         showJobList(jobs);
     });
 
 
-
+    selectedJob = jobs.find(j => j.jobNumber === Number(url.searchParams.get("job"))) ?? null;
 }
 
 

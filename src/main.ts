@@ -1,6 +1,7 @@
 import { CalculationLogic } from "./calculate.ts";
 import { getElementByType } from "./utility-functions.ts";
-import { JobManagement } from "./job-management.ts";
+import { JobManagement, selectedJob } from "./job-management.ts";
+import type { JobData } from "./data-interfaces.ts";
 
 export enum CalcType
 {
@@ -15,9 +16,10 @@ let calcTypeFromParams: string | null = url.searchParams.get("calcType");
 
 let quickCalcBtn: HTMLButtonElement | undefined = getElementByType<HTMLButtonElement>("quickCalcBtn");
 let jobCalcBtn: HTMLButtonElement | undefined = getElementByType< HTMLButtonElement>("jobCalcBtn");
-//let calcTable: HTMLTableElement | undefined = getElementByType<HTMLTableElement>("calcTable");
 let btns: HTMLButtonElement[] = [quickCalcBtn, jobCalcBtn];
 const calcIdSection: HTMLInputElement = getElementByType<HTMLInputElement>("calcIdSection");
+let jobNameHeader: HTMLElement = getElementByType<HTMLElement>("jobNameHeader");
+let jobNumberHeader: HTMLElement = getElementByType<HTMLElement>("jobNumberHeader");
 
 for (let i = 0; i < btns.length; i++)
 {
@@ -49,10 +51,14 @@ if (getCalcType() === CalcType.JobCalc)
 
     if (quickCalcBtn?.classList.contains("active"))
         quickCalcBtn?.classList.remove("active");  
-    
-    JobManagement();
 
     calcInputSection.style.display = url.searchParams.has("job") ? "block" : "none";
+    JobManagement();
+    if (selectedJob !== null)
+    {
+        jobNameHeader.textContent = selectedJob.jobName;
+        jobNumberHeader.textContent = selectedJob.jobNumber.toString();
+    }
 
 } else if (getCalcType() === CalcType.QuickCalc) {
     jobsSection.style.display = "none";
