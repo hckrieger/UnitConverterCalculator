@@ -1,6 +1,7 @@
 
 export interface CalculationData //Define the structure of the data that will be calculated and displayed to the user
 {
+    id: number,
     total: number;
     fullLoads: number;
     leftoverLayers: number;
