@@ -1,6 +1,7 @@
 import type { CalculationData } from "./data-interfaces";
 import { getElementByType, attachChildContent } from "./utility-functions"
-import  { CalcType } from "./main";
+import { CalcType } from "./main";
+
 
 
 export function CalculationLogic(calcType: CalcType)
@@ -15,11 +16,11 @@ export function CalculationLogic(calcType: CalcType)
 
         ClearCalcInputErrors(); //Clear any previous errors before validating new input
 
-        let calculationData: CalculationData = CalculateData(); //Calculate the data based on user input
+        let calculationData: CalculationData = CalculateData(calcType); //Calculate the data based on user input
         
-        if (ValidateCalcData(calculationData)) //Check if the data is valid
+        if (ValidateCalcData(calculationData, calcType)) //Check if the data is valid
         {
-            AddDataToTable(calculationData);  //Add the data to the table if valid
+            AddDataToTable(calculationData, calcType);  //Add the data to the table if valid
 
             // Scroll to the bottom of the page to show the user the results
             // And scroll the table to the left to show the user the first column of data
@@ -50,11 +51,13 @@ const totalQtyInput: HTMLInputElement = getElementByType<HTMLInputElement>("tota
 const stackQtyInput: HTMLInputElement = getElementByType<HTMLInputElement>("stackQty");
 const stacksInLayerInput: HTMLInputElement = getElementByType<HTMLInputElement>("stacksInLayer");
 const layersOnLoadInput: HTMLInputElement = getElementByType<HTMLInputElement>("layersOnLoad");
+const calcIdInput: HTMLInputElement = getElementByType<HTMLInputElement>("calcIdInput");
 
 let totalQtyErrorUl = getElementByType<HTMLUListElement>("totalQtyErrors");
 let stackQtyErrorUl = getElementByType<HTMLUListElement>("stackQtyErrors");
 let stacksInLayerErrorUl = getElementByType<HTMLUListElement>("stacksInLayerErrors");
 let layersOnLoadErrorUl = getElementByType<HTMLUListElement>("layersOnLoadErrors");
+let calcIdErrorsUl = getElementByType<HTMLUListElement>("calcIdErrors");
 
 function ClearCalcInputErrors(): void  //Clear any previous errors before validating new input
 {
@@ -62,16 +65,34 @@ function ClearCalcInputErrors(): void  //Clear any previous errors before valida
     stackQtyErrorUl.innerHTML = "";
     stacksInLayerErrorUl.innerHTML = "";
     layersOnLoadErrorUl.innerHTML = "";
+    calcIdErrorsUl.innerHTML = "";
 
     totalQtyInput.classList.remove("is-invalid");
     stackQtyInput.classList.remove("is-invalid");
     stacksInLayerInput.classList.remove("is-invalid");
     layersOnLoadInput.classList.remove("is-invalid");
+    calcIdInput.classList.remove("is-invalid");
 }
 
-function ValidateCalcData(data: CalculationData): boolean //Validate the data and return true if valid, false if invalid
+function ValidateCalcData(data: CalculationData, calcType: CalcType): boolean //Validate the data and return true if valid, false if invalid
 {
     let errors: number = 0;
+
+    if (calcType === CalcType.JobCalc)
+    {
+        if (!calcIdInput.value)
+        {
+            errors++;
+            calcIdInput.classList.add("is-invalid");
+            attachChildContent(calcIdErrorsUl, "li", "textContent", "Value must not be empty");
+        } else if (Number(calcIdInput.value) < 0)
+        {
+            errors++;
+            calcIdInput.classList.add("is-invalid");
+            attachChildContent(calcIdErrorsUl, "li", "textContent", "Value must not be negative");
+        }
+    }
+
 
     if (!totalQtyInput.value) //Check if total quantity input is empty
     {
@@ -143,9 +164,11 @@ function ValidateCalcData(data: CalculationData): boolean //Validate the data an
     return true;
 }
 
-function CalculateData() : CalculationData //Calculate the data based on user input and return it as a CalculationData object
+function CalculateData(calcType: CalcType) : CalculationData //Calculate the data based on user input and return it as a CalculationData object
 {
     //This is the mathematical formula for converting the total into the number of full loads, leftover layers, leftover stacks, and leftover Units based on the user input for stack quantity, stacks in layer, and layers on load
+    
+    let id: number = (calcType === CalcType.JobCalc) ? Number(getElementByType<HTMLInputElement>("calcId").value) : -1;
     let totalQtyValue = getElementByType<HTMLInputElement>("totalQty").value;
 
     let totalQty : number = Number(totalQtyValue);
@@ -169,6 +192,7 @@ function CalculateData() : CalculationData //Calculate the data based on user in
     let leftoverUnits: number = partialLayerQtyOnPartialLoad - (stackQty * leftoverStacks);
     
     let data: CalculationData = {
+        id: id,
         total: totalQty, 
         fullLoads: fullLoads, 
         leftoverLayers: leftoverLayers, 
@@ -186,12 +210,16 @@ function CalculateData() : CalculationData //Calculate the data based on user in
     return data;
 }
 
-function AddDataToTable(data: CalculationData) {  //Add the calculated data to the table and display it to the user
+function AddDataToTable(data: CalculationData, calcType: CalcType) {  //Add the calculated data to the table and display it to the user
 
     const tbody: HTMLTableElement = getElementByType<HTMLTableElement>("dataTableBody");
 
-    if (tbody.rows.length > 0)  //If there are any rows in the table, delete the first row to clear previous data
-        tbody.deleteRow(0);
+    if (calcType == CalcType.QuickCalc)
+    {
+        if (tbody.rows.length > 0)  //If there are any rows in the table, delete the first row to clear previous data
+            tbody.deleteRow(0);        
+    }
+
 
     // Show the table to the user
     getElementByType<HTMLElement>("calcDisplaySection").style.display = "block";
@@ -215,6 +243,11 @@ function AddDataToTable(data: CalculationData) {  //Add the calculated data to t
 
 
     // Add the data to the table row and display it to the user
+    if (calcType === CalcType.JobCalc)
+    {
+        attachChildContent(tr, "td", "innerHTML", "x");
+        attachChildContent(tr, "td", "textContent", calcIdInput.value)
+    }
     attachChildContent(tr, "td", "innerHTML", coreInfo);
     attachChildContent(tr, "td", "textContent", data.stackQty.toString());
     attachChildContent(tr, "td", "textContent", data.stacksInLayer.toString());

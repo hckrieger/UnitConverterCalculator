@@ -28,7 +28,7 @@
                 <ul id="jobsList"></ul>
             </div>
 
-            <button class="btn btn-primary btn-sm" type="button" id="showJobFormBtn">Add Job</button>
+            <button class="btn btn-success btn-sm" type="button" id="showJobFormBtn">+ Add Job</button>
             <div id="jobsFormSection" class="mt-2" style="display: none;">
                 <h3>Add Job</h3>
                 <form id="jobForm" class="col-md-5">
@@ -52,6 +52,12 @@
         </section>
         <section id="calcInputSection" class="row mt-3">
             <form id="calcForm" class="col-md-5">
+                <div class="mb-1" id="calcIdSection">
+                    <label for="calcId" class="form-label text-dark essential-data-input">ID:</label>
+                    <input type="number" class="form-control" id="calcIdInput"/>
+                    <ul id="calcIdErrors" class="formErrorList">
+                    </ul>
+                </div>
                 <div class="mb-1">
                     <label for="totalQty" class="form-label text-dark essential-data-input">Total Quantity:</label>
                     <input type="number" class="form-control" id="totalQty"/>
@@ -88,10 +94,11 @@
             <hr/>
             <h5>Output:</h5>
             <div class="table-responsive-lg" id="calcDisplayTable">
-                <table class="table table-striped table-bordered">
+                <table class="table table-striped table-bordered" id="calcTable">
                     <thead>
-                        <tr>
-                            <th scope="col">ID</th>
+                        <tr id="outputRowHeader">
+                            <th scope="col">Done</th>
+                            <th scope="col">ID</th>                            
                             <th scope="col">Quick Info</th>
                             <th scope="col">Stack Qty</th>
                             <th scope="col">Stacks in Layer</th>

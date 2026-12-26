@@ -15,9 +15,9 @@ let calcTypeFromParams: string | null = url.searchParams.get("calcType");
 
 let quickCalcBtn: HTMLButtonElement | undefined = getElementByType<HTMLButtonElement>("quickCalcBtn");
 let jobCalcBtn: HTMLButtonElement | undefined = getElementByType< HTMLButtonElement>("jobCalcBtn");
-
+//let calcTable: HTMLTableElement | undefined = getElementByType<HTMLTableElement>("calcTable");
 let btns: HTMLButtonElement[] = [quickCalcBtn, jobCalcBtn];
-
+const calcIdSection: HTMLInputElement = getElementByType<HTMLInputElement>("calcIdSection");
 
 for (let i = 0; i < btns.length; i++)
 {
@@ -39,6 +39,7 @@ function CalcModeSelect(selectedBtn: HTMLButtonElement | undefined)
 
 export let calcInputSection: HTMLElement = getElementByType<HTMLElement>("calcInputSection");
 let jobsSection: HTMLElement = getElementByType<HTMLElement>("jobsSection");
+let outputRowHeader: HTMLTableRowElement = getElementByType<HTMLTableRowElement>("outputRowHeader");
 
 if (getCalcType() === CalcType.JobCalc)
 {
@@ -67,6 +68,10 @@ if (getCalcType() === CalcType.JobCalc)
         url.searchParams.delete("job");
         window.location.href = url.href;
     }
+
+    outputRowHeader.deleteCell(0);
+    outputRowHeader.deleteCell(1);
+    calcIdSection.style.display = "none";
 }
 
 function getCalcType() : CalcType
