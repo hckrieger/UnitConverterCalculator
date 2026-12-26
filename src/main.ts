@@ -8,7 +8,7 @@ export enum CalcType
     JobCalc = "jobCalc"
 }
 
-let url: URL = new URL(window.location.href);
+export let url: URL = new URL(window.location.href);
 let calcTypeFromParams: string | null = url.searchParams.get("calcType");
 // let currentJobNameFromParams: string | null = fullUrl.searchParams.get("jobName");
 // let currentJobNumberFromParams: string | null = fullUrl.searchParams.get("jobNumber");
@@ -35,45 +35,38 @@ function CalcModeSelect(selectedBtn: HTMLButtonElement | undefined)
          window.location.href = url.href;
 
     });
-}
+} 
 
-window.addEventListener('load', e => {
-    e.preventDefault();
-
-    if (calcTypeFromParams === CalcType.QuickCalc || calcTypeFromParams === null)
-    {
-        if (!quickCalcBtn?.classList.contains("active"))
-            quickCalcBtn?.classList.add("active");
-
-        if (jobCalcBtn?.classList.contains("active"))
-            jobCalcBtn?.classList.remove("active");
-
-
-    } else if (calcTypeFromParams === CalcType.JobCalc)
-    {
-        if (!jobCalcBtn?.classList.contains("active"))
-            jobCalcBtn?.classList.add("active");
-
-        if (quickCalcBtn?.classList.contains("active"))
-            quickCalcBtn?.classList.remove("active");   
-        
-        
-    }
-
-
-});
-
-let calcInputSection: HTMLElement = getElementByType<HTMLElement>("calcInputSection");
+export let calcInputSection: HTMLElement = getElementByType<HTMLElement>("calcInputSection");
 let jobsSection: HTMLElement = getElementByType<HTMLElement>("jobsSection");
+
 if (getCalcType() === CalcType.JobCalc)
 {
     jobsSection.style.display = "block";
-    calcInputSection.style.display = "none";
+    if (!jobCalcBtn?.classList.contains("active"))
+        jobCalcBtn?.classList.add("active");
+
+    if (quickCalcBtn?.classList.contains("active"))
+        quickCalcBtn?.classList.remove("active");  
+    
     JobManagement();
+
+    calcInputSection.style.display = url.searchParams.has("job") ? "block" : "none";
 
 } else if (getCalcType() === CalcType.QuickCalc) {
     jobsSection.style.display = "none";
-    CalculationLogic(getCalcType());
+   
+    if (!quickCalcBtn?.classList.contains("active"))
+        quickCalcBtn?.classList.add("active");
+
+    if (jobCalcBtn?.classList.contains("active"))
+        jobCalcBtn?.classList.remove("active");
+
+    if (url.searchParams.has("job"))
+    {
+        url.searchParams.delete("job");
+        window.location.href = url.href;
+    }
 }
 
 function getCalcType() : CalcType
@@ -84,6 +77,8 @@ function getCalcType() : CalcType
 
     return CalcType.QuickCalc;
 }
+
+ CalculationLogic(getCalcType());
 
 
 

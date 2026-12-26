@@ -1,6 +1,7 @@
 import { getElementByType, attachChildContent } from "./utility-functions";
 import type { JobData } from "./data-interfaces.ts";
 import { getItem, setItem } from "./utility-functions";
+import { url, calcInputSection } from "./main.ts";
 
 let addJobBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("addJobBtn");
 let showJobFormBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("showJobFormBtn")
@@ -24,11 +25,23 @@ function showJobList(jobs: JobData[]): void
     if (jobs.length > 0)
     {
         jobsListDisplay.style.display = "block";
+        
+        while (jobsList.firstChild) 
+            jobsList.removeChild(jobsList.firstChild);
+    
       
         for (let i = 0; i < jobs.length; i++)
         {
+           
             const job: JobData = jobs[i] as JobData;
-            attachChildContent(jobsList, "li", "innerHTML", job.jobName);
+            
+            const newURL: URL = new URL(url);
+            newURL.searchParams.set("job", job.jobNumber.toString());
+            
+            const liHTML: string = `<a href='${newURL}'>${job.jobName} - ${job.jobNumber}</a>`;
+
+
+            attachChildContent(jobsList, "li", "innerHTML", liHTML);
         }
     } else {
         jobsListDisplay.style.display = "none";
@@ -53,6 +66,7 @@ export function JobManagement(): void {
             jobsFormSection.style.display = "none";
         }
             
+        calcInputSection.style.display = "none";
         
     });
 
@@ -62,6 +76,7 @@ export function JobManagement(): void {
         jobs?.push(job);
         setItem<JobData[]>("jobData", jobs);
         
+
        
         showJobList(jobs);
     });
