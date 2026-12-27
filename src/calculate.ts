@@ -1,10 +1,8 @@
 import type { CalculationData, JobData } from "./data-interfaces";
 import { getElementByType, attachChildContent, setItem } from "./utility-functions"
 import { CalcType } from "./main";
-import { jobs, selectedJob } from "./job-management";
-
-
-
+import { ReadCalcRowsFromJob, DisplayQuickCalc, calcDisplaySection } from "./calc-table-management";
+import { selectedJob, LoadJobCalculationToStorage } from "./job-management";
 
 export function CalculationLogic(calcType: CalcType)
 {
@@ -22,7 +20,16 @@ export function CalculationLogic(calcType: CalcType)
         
         if (ValidateCalcData(calculationData, calcType)) //Check if the data is valid
         {
-            AddDataToTable(calculationData, calcType);  //Add the data to the table if valid
+            if (calcType === CalcType.JobCalc)
+            {
+                LoadJobCalculationToStorage(calculationData);
+                ReadCalcRowsFromJob();
+                
+            } else {
+                DisplayQuickCalc(calculationData);
+            }
+
+
 
             // Scroll to the bottom of the page to show the user the results
             // And scroll the table to the left to show the user the first column of data
@@ -34,7 +41,7 @@ export function CalculationLogic(calcType: CalcType)
             calcDisplayTable.scrollLeft = 0;
         }
         else //If the data is invalid, hide the table and display the errors
-            getElementByType<HTMLElement>("calcDisplaySection").style.display = "none";
+            calcDisplaySection.style.display = "none";
         
     });
 
@@ -44,7 +51,7 @@ export function CalculationLogic(calcType: CalcType)
         // Clear the form and hide the table when the user clicks on the clear button
         ClearCalcInputErrors();
         calcForm.reset();
-        getElementByType<HTMLElement>("calcDisplaySection").style.display = "none";
+        calcDisplaySection.style.display = "none";
 
     });
 }
@@ -87,12 +94,28 @@ function ValidateCalcData(data: CalculationData, calcType: CalcType): boolean //
             errors++;
             calcIdInput.classList.add("is-invalid");
             attachChildContent(calcIdErrorsUl, "li", "textContent", "Value must not be empty");
-        } else if (Number(calcIdInput.value) < 0)
+        } 
+        
+        if (Number(calcIdInput.value) < 0)
         {
             errors++;
             calcIdInput.classList.add("is-invalid");
             attachChildContent(calcIdErrorsUl, "li", "textContent", "Value must not be negative");
         }
+        
+        if (selectedJob !== null)
+        {
+            for (let i = 0; i < selectedJob.calculations.length; i++)
+            {
+                if (Number(calcIdInput.value) === selectedJob.calculations[i]?.id)
+                {
+                    errors++;
+                    calcIdInput.classList.add("is-invalid");
+                    attachChildContent(calcIdErrorsUl, "li", "textContent", `Calculation with ID ${Number(calcIdInput.value)} has already been submitted`);
+                }
+            }
+        }
+
     }
 
 
@@ -211,105 +234,3 @@ function CalculateData(calcType: CalcType) : CalculationData //Calculate the dat
     
     return data;
 }
-
-function AddDataToTable(data: CalculationData, calcType: CalcType) {  //Add the calculated data to the table and display it to the user
-
-    const tbody: HTMLTableElement = getElementByType<HTMLTableElement>("dataTableBody");
-
-    if (calcType == CalcType.QuickCalc)
-    {
-        if (tbody.rows.length > 0)  //If there are any rows in the table, delete the first row to clear previous data
-            tbody.deleteRow(0);        
-    } 
-
-
-    // Show the table to the user
-    getElementByType<HTMLElement>("calcDisplaySection").style.display = "block";
-
-    // Create a new row in the table and append it to the tbody
-    let tr = document.createElement("tr");
-    tbody.appendChild(tr);
-
-    // Create the pluralized names for the data to display to the user
-    let fullLoadsNamePlural: string = (data.fullLoads === 1) ? "Load" : "Loads";
-    let layersNamePlural: string = (data.leftoverLayers === 1) ? "Layer": "Layers";
-    let stacksNamePlural: string = (data.leftoverStacks === 1) ? "Stack" : "Stacks";
-
-    // Create the HTML for the quick info section to display to the user
-    let coreInfo: string = `<div class='quickInfo'>
-                                <div class="quickInfoElement" id="fullLoadsli">${data.fullLoads} ${fullLoadsNamePlural}</div>
-                                <div class="quickInfoElement" id="leftoverLayersli">${data.leftoverLayers} ${layersNamePlural}</div>
-                                <div class="quickInfoElement" id="leftoverStacksli">${data.leftoverStacks} ${stacksNamePlural}</div>
-                                <div class="quickInfoElement" id="leftoverUnitsli">${data.leftoverUnits} Odd</div>
-                            </div>`;
-
-    // Hide the elements in the quick info section if their values are 0
-    if (data.fullLoads === 0)
-        getElementByType<HTMLElement>("fullLoadsli").style.display = "none";
-    
-    if (data.leftoverLayers === 0)
-        getElementByType<HTMLElement>("leftoverLayersli").style.display = "none";
-
-    if (data.leftoverStacks === 0)
-        getElementByType<HTMLElement>("leftoverStacksli").style.display = "none";
-
-    if (data.leftoverUnits === 0)
-        getElementByType<HTMLElement>("leftoverUnitsli").style.display = "none";
-
-    if (calcType === CalcType.JobCalc && selectedJob !== null)
-    {
-        selectedJob?.calculations.push(data);
-        
-        for (let j = 0; j < jobs.length; j++)
-        {
-            if (jobs[j]?.jobNumber === selectedJob.jobNumber)
-            {
-                jobs[j] = selectedJob;
-                setItem<JobData[]>("jobData", jobs);
-                break;
-            }
-        }
-
-        for (let i = 0; i < selectedJob.calculations.length; i++)
-            AddRow(selectedJob.calculations[i] as CalculationData);
-        
-    } else {
-        AddRow(data);
-    }
-
-    
-
-    function AddRow(data: CalculationData): void {
-        // Add the data to the table row and display it to the user
-        if (calcType === CalcType.JobCalc)
-        {
-            attachChildContent(tr, "td", "textContent", calcIdInput.value)
-        }
-        attachChildContent(tr, "td", "innerHTML", coreInfo);
-        attachChildContent(tr, "td", "textContent", data.stackQty.toString());
-        attachChildContent(tr, "td", "textContent", data.stacksInLayer.toString());
-        attachChildContent(tr, "td", "textContent", data.layerQty.toString());
-        attachChildContent(tr, "td", "textContent", data.layersOnLoad.toString());
-        attachChildContent(tr, "td", "textContent", data.fullLoadQty.toString());
-        attachChildContent(tr, "td", "textContent", data.fullLoads.toString());
-        attachChildContent(tr, "td", "textContent", data.qtyInFullLoads.toString());
-        attachChildContent(tr, "td", "textContent", data.partialLoadQty.toString());
-        attachChildContent(tr, "td", "textContent", data.total.toString());
-    }
-
-
-}
-
-// function readCalcRowsFromJob(): void 
-// {
-//     if (selectedJob !== null)
-//     {
-//         for (let c = 0; c < selectedJob.calculations.length; c++)
-//         {
-//             AddRow(selectedJob.calculations[c] as CalculationData);
-//         }
-//     }
-// }
-
-
-

@@ -28,3 +28,9 @@ export function getItem<T>(key: string): T | null {
     const item = localStorage.getItem(key);
     return item ? JSON.parse(item) as T : null;
 }
+
+export function removeChildrenFrom(element: HTMLElement): void
+{
+    while (element.firstChild) 
+        element.removeChild(element.firstChild);
+}

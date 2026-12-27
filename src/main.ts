@@ -1,6 +1,7 @@
 import { CalculationLogic } from "./calculate.ts";
 import { getElementByType } from "./utility-functions.ts";
 import { JobManagement, selectedJob } from "./job-management.ts";
+import { ReadCalcRowsFromJob } from "./calc-table-management.ts";
 
 
 export enum CalcType
@@ -35,6 +36,12 @@ function CalcModeSelect(selectedBtn: HTMLButtonElement | undefined)
 
          url.searchParams.set("calcType", calcType);
          window.location.href = url.href;
+         
+        if (url.searchParams.has("job"))
+        {
+            url.searchParams.delete("job");
+            window.location.href = url.href;
+        }
 
     });
 } 
@@ -45,6 +52,8 @@ let outputRowHeader: HTMLTableRowElement = getElementByType<HTMLTableRowElement>
 
 if (getCalcType() === CalcType.JobCalc)
 {
+
+    
     jobsSection.style.display = "block";
     if (!jobCalcBtn?.classList.contains("active"))
         jobCalcBtn?.classList.add("active");
@@ -58,6 +67,8 @@ if (getCalcType() === CalcType.JobCalc)
     {
         jobNameHeader.textContent = selectedJob.jobName;
         jobNumberHeader.textContent = selectedJob.jobNumber.toString();
+
+        ReadCalcRowsFromJob();
     }
 
 } else if (getCalcType() === CalcType.QuickCalc) {
@@ -69,11 +80,7 @@ if (getCalcType() === CalcType.JobCalc)
     if (jobCalcBtn?.classList.contains("active"))
         jobCalcBtn?.classList.remove("active");
 
-    if (url.searchParams.has("job"))
-    {
-        url.searchParams.delete("job");
-        window.location.href = url.href;
-    }
+
 
     outputRowHeader.deleteCell(0);
     outputRowHeader.deleteCell(1);

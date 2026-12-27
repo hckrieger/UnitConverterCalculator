@@ -1,7 +1,8 @@
 import { getElementByType, attachChildContent } from "./utility-functions";
-import type { JobData } from "./data-interfaces.ts";
+import type { CalculationData, JobData } from "./data-interfaces.ts";
 import { getItem, setItem } from "./utility-functions";
 import { url, calcInputSection } from "./main.ts";
+import { calcDisplaySection } from "./calc-table-management.ts";
 
 let addJobBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("addJobBtn");
 let showJobFormBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("showJobFormBtn")
@@ -58,7 +59,7 @@ export function JobManagement(): void {
 
     showJobFormBtn.addEventListener('click', e => {
         e.preventDefault();
-
+        
         if (jobsFormSection.style.display === "none")
         {
             jobsFormSection.style.display = "block";
@@ -69,25 +70,43 @@ export function JobManagement(): void {
         }
             
         calcInputSection.style.display = "none";
+        calcDisplaySection.style.display = "none";
         
     });
 
     addJobBtn.addEventListener('click', e => {
         e.preventDefault();
+        
+        
+        //Create job object, set it to the jobs array, and store it in local storage
         let job: JobData = { jobName: jobNameInput.value, jobNumber: Number(jobNumberInput.value), calculations: [] }
         jobs?.push(job);
         setItem<JobData[]>("jobData", jobs);
+
+        //Set the job number as url parameter
         url.searchParams.set("job", job.jobNumber.toString());
         window.location.href = url.href;
-        showJobList(jobs);
+
     });
 
 
     selectedJob = jobs.find(j => j.jobNumber === Number(url.searchParams.get("job"))) ?? null;
+
+  
 }
 
+export function LoadJobCalculationToStorage(data: CalculationData): void 
+{
+    selectedJob?.calculations.push(data);
 
-
-
-
+    for (let j = 0; j < jobs.length; j++)
+    {
+        if (jobs[j]?.jobNumber === selectedJob?.jobNumber)
+        {
+            jobs[j] = selectedJob as JobData;
+            setItem<JobData[]>("jobData", jobs);
+            break;
+        }
+    }
+}
 
