@@ -61,10 +61,17 @@ if (getCalcType() === CalcType.JobCalc)
     if (quickCalcBtn?.classList.contains("active"))
         quickCalcBtn?.classList.remove("active");  
 
-    calcInputSection.style.display = url.searchParams.has("job") ? "block" : "none";
+   // calcInputSection.style.display = url.searchParams.has("job") ? "block" : "none";
+
+
     JobManagement();
     if (selectedJob !== null)
     {
+        if (selectedJob.calculations.length > 0)
+            calcInputSection.style.display = "none";
+        else 
+            calcIdSection.style.display = "block";
+        
         jobNameHeader.textContent = selectedJob.jobName;
         jobNumberHeader.textContent = selectedJob.jobNumber.toString();
 
