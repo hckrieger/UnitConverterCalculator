@@ -1,7 +1,7 @@
-import type { CalculationData, JobData } from "./data-interfaces";
+import type { CalculationData } from "./data-interfaces";
 import { CalcType } from "./main";
-import { getElementByType, setItem, attachChildContent, removeChildrenFrom } from "./utility-functions";
-import { selectedJob, jobs } from "./job-management";
+import { getElementByType, attachChildContent, removeChildrenFrom } from "./utility-functions";
+import { selectedJob } from "./job-management";
 
 const tbody: HTMLTableElement = getElementByType<HTMLTableElement>("dataTableBody");
 
@@ -70,7 +70,7 @@ export function ReadCalcRowsFromJob(): void
     {
         if (selectedJob.calculations.length === 0)
             calcDisplaySection.style.display = "none";
-        
+
         for (let c = 0; c < selectedJob.calculations.length; c++)
         {
             AddRow(selectedJob.calculations[c] as CalculationData, CalcType.JobCalc, c);

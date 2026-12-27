@@ -1,5 +1,5 @@
-import type { CalculationData, JobData } from "./data-interfaces";
-import { getElementByType, attachChildContent, setItem } from "./utility-functions"
+import type { CalculationData } from "./data-interfaces";
+import { getElementByType, attachChildContent } from "./utility-functions"
 import { CalcType } from "./main";
 import { ReadCalcRowsFromJob, DisplayQuickCalc, calcDisplaySection } from "./calc-table-management";
 import { selectedJob, LoadJobCalculationToStorage } from "./job-management";
