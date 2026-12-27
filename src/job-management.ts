@@ -1,4 +1,4 @@
-import { getElementByType, attachChildContent, removeChildrenFrom } from "./utility-functions";
+import { getElementByType, attachChildContent, removeChildrenFrom, scrollDownFromTop } from "./utility-functions";
 import type { CalculationData, JobData } from "./data-interfaces.ts";
 import { getItem, setItem, removeUrlParam } from "./utility-functions";
 import { url, calcInputSection } from "./main.ts";
@@ -16,6 +16,8 @@ let jobsList: HTMLElement = getElementByType<HTMLElement>("jobsList");
 let jobsListDisplay: HTMLElement = getElementByType<HTMLElement>("jobsListDisplay");
 
 let jobNumberErrors: HTMLUListElement = getElementByType<HTMLUListElement>("jobNumberErrors");
+
+export let showCalcInputBtn: HTMLElement = getElementByType<HTMLElement>("showCalcInputBtn");
 
 export let selectedJob: JobData | null = null;
 
@@ -45,7 +47,6 @@ function showJobList(jobs: JobData[]): void
             const newURL: URL = new URL(url);
             newURL.searchParams.set("job", job.jobNumber.toString());
             
-            const liHTML: string = `<a href='${newURL}'>${job.jobName} - ${job.jobNumber}</a>`;
             
             let a: HTMLElement = document.createElement("a");
 
@@ -126,6 +127,17 @@ export function JobManagement(): void {
         }
 
 
+    });
+
+    showCalcInputBtn.addEventListener('click', e => {
+        e.preventDefault();
+
+        if (calcInputSection.style.display === "none")
+            calcInputSection.style.display = "block";
+        else if (calcInputSection.style.display === "block")
+            calcInputSection.style.display = "none";
+
+        scrollDownFromTop(calcInputSection.offsetTop);
     });
 
 

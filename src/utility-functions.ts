@@ -41,3 +41,12 @@ export function removeUrlParam(param: string): void
     url.searchParams.delete(param);
     window.history.replaceState({}, '', url.toString());
 }
+
+export function scrollDownFromTop(height: number)
+{
+        window.scrollTo({
+            top: height,
+            behavior: 'smooth' // optional: 'auto' for instant scroll
+        });
+}
+

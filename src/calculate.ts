@@ -1,6 +1,6 @@
 import type { CalculationData } from "./data-interfaces";
-import { getElementByType, attachChildContent } from "./utility-functions"
-import { CalcType } from "./main";
+import { getElementByType, attachChildContent, scrollDownFromTop } from "./utility-functions"
+import { calcInputSection, CalcType } from "./main";
 import { ReadCalcRowsFromJob, DisplayQuickCalc, calcDisplaySection } from "./calc-table-management";
 import { selectedJob, LoadJobCalculationToStorage } from "./job-management";
 
@@ -27,16 +27,15 @@ export function CalculationLogic(calcType: CalcType)
                 
             } else {
                 DisplayQuickCalc(calculationData);
+                
             }
 
 
 
             // Scroll to the bottom of the page to show the user the results
             // And scroll the table to the left to show the user the first column of data
-            window.scrollTo({
-                top: document.body.scrollHeight,
-                behavior: 'smooth' // optional: 'auto' for instant scroll
-            });
+            scrollDownFromTop(document.body.scrollHeight);
+
             const calcDisplayTable: HTMLElement = getElementByType<HTMLElement>("calcDisplayTable");
             calcDisplayTable.scrollLeft = 0;
         }
@@ -51,7 +50,9 @@ export function CalculationLogic(calcType: CalcType)
         // Clear the form and hide the table when the user clicks on the clear button
         ClearCalcInputErrors();
         calcForm.reset();
-        calcDisplaySection.style.display = "none";
+        if (selectedJob === null)
+            calcDisplaySection.style.display = "none";
+        scrollDownFromTop(calcInputSection.offsetTop);
 
     });
 }

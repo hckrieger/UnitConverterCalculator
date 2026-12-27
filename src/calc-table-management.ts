@@ -1,7 +1,7 @@
 import type { CalculationData } from "./data-interfaces";
 import { CalcType } from "./main";
 import { getElementByType, attachChildContent, removeChildrenFrom } from "./utility-functions";
-import { selectedJob } from "./job-management";
+import { selectedJob, showCalcInputBtn } from "./job-management";
 
 const tbody: HTMLTableElement = getElementByType<HTMLTableElement>("dataTableBody");
 
@@ -81,7 +81,9 @@ export function ReadCalcRowsFromJob(): void
 export function DisplayQuickCalc(data: CalculationData)
 {
     calcDisplaySection.style.display = "block";
+    showCalcInputBtn.style.display = "none";
     removeChildrenFrom(tbody);
 
     AddRow(data, CalcType.QuickCalc, 0);
+    
 }

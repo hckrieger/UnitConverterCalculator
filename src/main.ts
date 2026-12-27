@@ -21,6 +21,9 @@ let btns: HTMLButtonElement[] = [quickCalcBtn, jobCalcBtn];
 const calcIdSection: HTMLInputElement = getElementByType<HTMLInputElement>("calcIdSection");
 let jobNameHeader: HTMLElement = getElementByType<HTMLElement>("jobNameHeader");
 let jobNumberHeader: HTMLElement = getElementByType<HTMLElement>("jobNumberHeader");
+let jobHeaders: HTMLElement = getElementByType<HTMLElement>("jobHeaders");
+
+let showCalcInputBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("showCalcInputBtn");
 
 for (let i = 0; i < btns.length; i++)
 {
@@ -70,27 +73,30 @@ if (getCalcType() === CalcType.JobCalc)
         if (selectedJob.calculations.length > 0)
             calcInputSection.style.display = "none";
         else 
-            calcIdSection.style.display = "block";
-        
+            calcInputSection.style.display = "block";
+
+        jobHeaders.style.display = "block";
         jobNameHeader.textContent = selectedJob.jobName;
         jobNumberHeader.textContent = selectedJob.jobNumber.toString();
 
         ReadCalcRowsFromJob();
+    } else {
+        calcInputSection.style.display = "none";
     }
 
 } else if (getCalcType() === CalcType.QuickCalc) {
     jobsSection.style.display = "none";
-   
+    jobHeaders.style.display = "none";
+
     if (!quickCalcBtn?.classList.contains("active"))
         quickCalcBtn?.classList.add("active");
 
     if (jobCalcBtn?.classList.contains("active"))
         jobCalcBtn?.classList.remove("active");
 
-
+    showCalcInputBtn.style.display = "none";
 
     outputRowHeader.deleteCell(0);
-    outputRowHeader.deleteCell(1);
     calcIdSection.style.display = "none";
 }
 
