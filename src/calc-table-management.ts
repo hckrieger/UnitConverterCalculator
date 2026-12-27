@@ -1,7 +1,7 @@
 import type { CalculationData } from "./data-interfaces";
 import { CalcType } from "./main";
 import { getElementByType, attachChildContent, removeChildrenFrom } from "./utility-functions";
-import { selectedJob, showCalcInputBtn } from "./job-management";
+import { selectedJob } from "./job-management";
 
 const tbody: HTMLTableElement = getElementByType<HTMLTableElement>("dataTableBody");
 
@@ -68,6 +68,8 @@ export function ReadCalcRowsFromJob(): void
     removeChildrenFrom(tbody);
     if (selectedJob !== null)
     {
+
+        selectedJob.calculations.sort((a, b) => a.id - b.id);
         if (selectedJob.calculations.length === 0)
             calcDisplaySection.style.display = "none";
 
@@ -81,7 +83,6 @@ export function ReadCalcRowsFromJob(): void
 export function DisplayQuickCalc(data: CalculationData)
 {
     calcDisplaySection.style.display = "block";
-    showCalcInputBtn.style.display = "none";
     removeChildrenFrom(tbody);
 
     AddRow(data, CalcType.QuickCalc, 0);

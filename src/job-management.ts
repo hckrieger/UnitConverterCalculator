@@ -36,9 +36,6 @@ function showJobList(jobs: JobData[]): void
         while (jobsList.firstChild) 
             jobsList.removeChild(jobsList.firstChild);
 
-        
-    
-      
         for (let i = 0; i < jobs.length; i++)
         {
            
@@ -58,11 +55,8 @@ function showJobList(jobs: JobData[]): void
             if (url.searchParams.get("job") === job.jobNumber.toString())
             {
                 a.classList.add("active");
-            } else 
-            {
-                if (a.classList.contains("active"))
-                    a.classList.remove("active");
-            }
+
+            } 
 
             //attachChildContent(jobsList, "li", "innerHTML", liHTML);
         }
@@ -79,14 +73,6 @@ export function JobManagement(): void {
 
     showJobFormBtn.addEventListener('click', e => {
         e.preventDefault();
-
-        for (let i = 0; i < jobsList.children.length; i++)
-        {
-            if (jobsList.children.item(i)?.classList.contains("active"))
-            {
-                jobsList.children.item(i)?.classList.remove("active");
-            }
-        }
         
         removeUrlParam("job");
         
