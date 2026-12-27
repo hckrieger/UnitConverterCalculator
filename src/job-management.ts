@@ -1,6 +1,6 @@
-import { getElementByType, attachChildContent } from "./utility-functions";
+import { getElementByType, attachChildContent, removeChildrenFrom } from "./utility-functions";
 import type { CalculationData, JobData } from "./data-interfaces.ts";
-import { getItem, setItem } from "./utility-functions";
+import { getItem, setItem, removeUrlParam } from "./utility-functions";
 import { url, calcInputSection } from "./main.ts";
 import { calcDisplaySection } from "./calc-table-management.ts";
 
@@ -12,8 +12,10 @@ let jobForm: HTMLFormElement = getElementByType<HTMLFormElement>("jobForm");
 let jobNameInput: HTMLInputElement = getElementByType<HTMLInputElement>("jobNameInput");
 let jobNumberInput: HTMLInputElement = getElementByType<HTMLInputElement>("jobNumberInput");
 
-let jobsList: HTMLUListElement = getElementByType<HTMLUListElement>("jobsList");
+let jobsList: HTMLElement = getElementByType<HTMLElement>("jobsList");
 let jobsListDisplay: HTMLElement = getElementByType<HTMLElement>("jobsListDisplay");
+
+let jobNumberErrors: HTMLUListElement = getElementByType<HTMLUListElement>("jobNumberErrors");
 
 export let selectedJob: JobData | null = null;
 
@@ -31,6 +33,8 @@ function showJobList(jobs: JobData[]): void
         
         while (jobsList.firstChild) 
             jobsList.removeChild(jobsList.firstChild);
+
+        
     
       
         for (let i = 0; i < jobs.length; i++)
@@ -42,13 +46,28 @@ function showJobList(jobs: JobData[]): void
             newURL.searchParams.set("job", job.jobNumber.toString());
             
             const liHTML: string = `<a href='${newURL}'>${job.jobName} - ${job.jobNumber}</a>`;
+            
+            let a: HTMLElement = document.createElement("a");
 
+            a.classList.add("list-group-item", "list-group-item-action");
+            a.setAttribute("href", newURL.href);
+            a.textContent = `${job.jobName} - ${job.jobNumber}`;
+            jobsList.appendChild(a);
 
-            attachChildContent(jobsList, "li", "innerHTML", liHTML);
+            if (url.searchParams.get("job") === job.jobNumber.toString())
+            {
+                a.classList.add("active");
+            } else 
+            {
+                if (a.classList.contains("active"))
+                    a.classList.remove("active");
+            }
+
+            //attachChildContent(jobsList, "li", "innerHTML", liHTML);
         }
-    } else {
-        jobsListDisplay.style.display = "none";
-    }
+
+        
+    } 
 }
 
 export function JobManagement(): void {
@@ -59,6 +78,16 @@ export function JobManagement(): void {
 
     showJobFormBtn.addEventListener('click', e => {
         e.preventDefault();
+
+        for (let i = 0; i < jobsList.children.length; i++)
+        {
+            if (jobsList.children.item(i)?.classList.contains("active"))
+            {
+                jobsList.children.item(i)?.classList.remove("active");
+            }
+        }
+        
+        removeUrlParam("job");
         
         if (jobsFormSection.style.display === "none")
         {
@@ -80,12 +109,22 @@ export function JobManagement(): void {
         
         //Create job object, set it to the jobs array, and store it in local storage
         let job: JobData = { jobName: jobNameInput.value, jobNumber: Number(jobNumberInput.value), calculations: [] }
-        jobs?.push(job);
-        setItem<JobData[]>("jobData", jobs);
+        if (jobs.find(j => j.jobNumber === job.jobNumber))
+        {
+            jobNumberInput.classList.add("is-invalid");
+            if (jobNumberErrors.children.length > 0)
+                removeChildrenFrom(jobNumberErrors);
 
-        //Set the job number as url parameter
-        url.searchParams.set("job", job.jobNumber.toString());
-        window.location.href = url.href;
+            attachChildContent(jobNumberErrors, "li", "textContent", "Job with job number already exists");
+        } else {
+            jobs?.push(job);
+            setItem<JobData[]>("jobData", jobs);
+
+            //Set the job number as url parameter
+            url.searchParams.set("job", job.jobNumber.toString());
+            window.location.href = url.href;
+        }
+
 
     });
 

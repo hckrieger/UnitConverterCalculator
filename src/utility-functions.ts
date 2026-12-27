@@ -34,3 +34,10 @@ export function removeChildrenFrom(element: HTMLElement): void
     while (element.firstChild) 
         element.removeChild(element.firstChild);
 }
+
+export function removeUrlParam(param: string): void
+{
+    const url = new URL(window.location.href);
+    url.searchParams.delete(param);
+    window.history.replaceState({}, '', url.toString());
+}
