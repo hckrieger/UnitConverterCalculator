@@ -1,7 +1,7 @@
 import { CalculationLogic } from "./calculate.ts";
 import { getElementByType } from "./utility-functions.ts";
 import { JobManagement, selectedJob } from "./job-management.ts";
-import { calcDisplaySection, ReadCalcRowsFromJob } from "./calc-table-management.ts";
+import { ReadCalcRowsFromJob } from "./calc-table-management.ts";
 
 
 export enum CalcType
