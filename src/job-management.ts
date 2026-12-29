@@ -75,6 +75,7 @@ export function JobManagement(): void {
         
         removeUrlParam("job");
         
+
         for (let i = 0; i < jobsList.children.length; i++)
         {
             let jobItemClassList = jobsList.children.item(i)?.classList;
@@ -82,17 +83,14 @@ export function JobManagement(): void {
                 jobItemClassList?.remove("active");
         }
         
-        if (jobsFormSection.style.display === "none")
-        {
-            jobsFormSection.style.display = "block";
-        }
-        else if (jobsFormSection.style.display === "block")
-        {
-            jobsFormSection.style.display = "none";
-        }
 
-        
-            
+        //Toggle the job form when clicking button
+        if (jobsFormSection.style.display === "none")
+            jobsFormSection.style.display = "block";
+        else if (jobsFormSection.style.display === "block")
+            jobsFormSection.style.display = "none";
+
+
         calcInputSection.style.display = "none";
         calcDisplaySection.style.display = "none";
         
@@ -148,7 +146,6 @@ export function LoadJobCalculationToStorage(data: CalculationData): void
     {
         if (jobs[j]?.jobNumber === selectedJob?.jobNumber)
         {
-            jobs[j] = selectedJob as JobData;
             setItem<JobData[]>("jobData", jobs);
             break;
         }

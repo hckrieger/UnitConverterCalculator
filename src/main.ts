@@ -62,14 +62,9 @@ if (getCalcType() === CalcType.JobCalc)
 
     
     jobsSection.style.display = "block";
-    if (!jobCalcBtn?.classList.contains("active"))
-        jobCalcBtn?.classList.add("active");
 
-    if (quickCalcBtn?.classList.contains("active"))
-        quickCalcBtn?.classList.remove("active");  
-
-   // calcInputSection.style.display = url.searchParams.has("job") ? "block" : "none";
-
+    jobCalcBtn?.classList.add("active");
+    quickCalcBtn?.classList.remove("active");  
 
     JobManagement();
     if (selectedJob !== null)
@@ -79,6 +74,8 @@ if (getCalcType() === CalcType.JobCalc)
         else 
             calcInputSection.style.display = "block";
 
+
+        //make job header display more efficient
         jobHeadersForm.style.display = "block";
         jobNameHeaderForm.textContent = selectedJob.jobName;
         jobNumberHeaderForm.textContent = selectedJob.jobNumber.toString();
@@ -97,17 +94,11 @@ if (getCalcType() === CalcType.JobCalc)
 
 } else if (getCalcType() === CalcType.QuickCalc) {
     calcInputSection.style.display = "block";
-    jobsSection.style.display = "none";
-    jobHeadersForm.style.display = "none";
-    jobHeadersTable.style.display = "none";
 
     showCalcInputBtn.classList.add("d-none");
 
-    if (!quickCalcBtn?.classList.contains("active"))
-        quickCalcBtn?.classList.add("active");
-
-    if (jobCalcBtn?.classList.contains("active"))
-        jobCalcBtn?.classList.remove("active");
+    quickCalcBtn?.classList.add("active");
+    jobCalcBtn?.classList.remove("active");
 
 
     outputRowHeader.deleteCell(0);
