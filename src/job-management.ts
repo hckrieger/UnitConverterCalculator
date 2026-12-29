@@ -16,6 +16,7 @@ let jobsList: HTMLElement = getElementByType<HTMLElement>("jobsList");
 let jobsListDisplay: HTMLElement = getElementByType<HTMLElement>("jobsListDisplay");
 
 let jobNumberErrors: HTMLUListElement = getElementByType<HTMLUListElement>("jobNumberErrors");
+let jobNameErrors: HTMLUListElement = getElementByType<HTMLUListElement>("jobNameErrors");
 
 export let showCalcInputBtn: HTMLElement = getElementByType<HTMLElement>("showCalcInputBtn");
 
@@ -102,14 +103,7 @@ export function JobManagement(): void {
         
         //Create job object, set it to the jobs array, and store it in local storage
         let job: JobData = { jobName: jobNameInput.value, jobNumber: Number(jobNumberInput.value), calculations: [] }
-        if (jobs.find(j => j.jobNumber === job.jobNumber))
-        {
-            jobNumberInput.classList.add("is-invalid");
-            if (jobNumberErrors.children.length > 0)
-                removeChildrenFrom(jobNumberErrors);
-
-            attachChildContent(jobNumberErrors, "li", "textContent", "Job with job number already exists");
-        } else {
+        if (ValidateJobForm(job)) {
             jobs?.push(job);
             setItem<JobData[]>("jobData", jobs);
 
@@ -136,6 +130,47 @@ export function JobManagement(): void {
     selectedJob = jobs.find(j => j.jobNumber === Number(url.searchParams.get("job"))) ?? null;
 
   
+}
+
+function ValidateJobForm(job: JobData): boolean
+{
+    let errors: number = 0;
+
+        removeChildrenFrom(jobNameErrors);
+        removeChildrenFrom(jobNumberErrors);
+    
+    if (jobs.find(j => j.jobNumber === job.jobNumber))
+    {
+        jobNumberInput.classList.add("is-invalid");
+        errors++;
+        attachChildContent(jobNumberErrors, "li", "textContent", `job of number '${job.jobNumber}' already exists`);
+    }
+
+    if (!jobNumberInput.value)
+    {   
+        jobNumberInput.classList.add("is-invalid");
+        errors++;
+        attachChildContent(jobNumberErrors, "li", "textContent", "value cannot be empty");
+    }
+
+    if (jobs.find(j => j.jobName === job.jobName))
+    {
+        jobNameInput.classList.add("is-invalid");
+        errors++;
+        attachChildContent(jobNameErrors, "li", "textContent", `job with job name '${job.jobName}' already exists`);
+    }
+
+    if (!jobNameInput.value)
+    {
+        jobNameInput.classList.add("is-invalid");
+        errors++;
+        attachChildContent(jobNameErrors, "li", "textContent", "value cannot be empty");
+    }
+
+    if (errors > 0)
+        return false;
+
+    return true;
 }
 
 export function LoadJobCalculationToStorage(data: CalculationData): void 

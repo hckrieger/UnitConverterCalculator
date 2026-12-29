@@ -95,7 +95,14 @@ function ValidateCalcData(data: CalculationData, calcType: CalcType): boolean //
             errors++;
             calcIdInput.classList.add("is-invalid");
             attachChildContent(calcIdErrorsUl, "li", "textContent", "Value must not be empty");
-        } 
+        }  else {
+            if (data.layerQty > data.total) //Check if layer quantity is greater than total quantity
+            {
+                totalQtyInput.classList.add("is-invalid");
+                attachChildContent(totalQtyErrorUl, "li", "textContent", "total can't be less than layer quantity")
+                errors++;
+            }
+        }
         
         if (Number(calcIdInput.value) < 0)
         {
@@ -124,7 +131,7 @@ function ValidateCalcData(data: CalculationData, calcType: CalcType): boolean //
     {
         errors++;
         totalQtyInput.classList.add("is-invalid");
-        attachChildContent(totalQtyErrorUl, "li", "textContent", "Value must not be empty");
+        attachChildContent(totalQtyErrorUl, "li", "textContent", "value must not be empty");
     }
 
     if (totalQtyInput.value && (data.total < 100 || data.total > 1000000)) //Check if total quantity input is within the range of 100-1,000,000
@@ -155,12 +162,7 @@ function ValidateCalcData(data: CalculationData, calcType: CalcType): boolean //
         errors++;
     }
 
-    if (data.layerQty > data.total) //Check if layer quantity is greater than total quantity
-    {
-        totalQtyInput.classList.add("is-invalid");
-        attachChildContent(totalQtyErrorUl, "li", "textContent", "total can't be less than layer quantity")
-        errors++;
-    }
+
         
     if (data.stackQty > data.total) //Check if stack quantity is greater than total quantity
     {
