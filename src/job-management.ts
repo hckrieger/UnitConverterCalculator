@@ -138,6 +138,8 @@ function ValidateJobForm(job: JobData): boolean
 
         removeChildrenFrom(jobNameErrors);
         removeChildrenFrom(jobNumberErrors);
+        jobNameInput.classList.remove("is-invalid");
+        jobNumberInput.classList.remove("is-invalid");
     
     if (jobs.find(j => j.jobNumber === job.jobNumber))
     {
