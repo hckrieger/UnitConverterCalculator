@@ -33,8 +33,7 @@ function showJobList(jobs: JobData[]): void
     {
         jobsListDisplay.style.display = "block";
         
-        while (jobsList.firstChild) 
-            jobsList.removeChild(jobsList.firstChild);
+        removeChildrenFrom(jobsList);
 
         for (let i = 0; i < jobs.length; i++)
         {
@@ -76,6 +75,13 @@ export function JobManagement(): void {
         
         removeUrlParam("job");
         
+        for (let i = 0; i < jobsList.children.length; i++)
+        {
+            let jobItemClassList = jobsList.children.item(i)?.classList;
+            if (jobItemClassList?.contains("active"))
+                jobItemClassList?.remove("active");
+        }
+        
         if (jobsFormSection.style.display === "none")
         {
             jobsFormSection.style.display = "block";
@@ -84,6 +90,8 @@ export function JobManagement(): void {
         {
             jobsFormSection.style.display = "none";
         }
+
+        
             
         calcInputSection.style.display = "none";
         calcDisplaySection.style.display = "none";
