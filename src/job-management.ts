@@ -18,6 +18,8 @@ let jobsListDisplay: HTMLElement = getElementByType<HTMLElement>("jobsListDispla
 let jobNumberErrors: HTMLUListElement = getElementByType<HTMLUListElement>("jobNumberErrors");
 let jobNameErrors: HTMLUListElement = getElementByType<HTMLUListElement>("jobNameErrors");
 
+let deleteJobBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("deleteJobBtn");
+
 export let showCalcInputBtn: HTMLElement = getElementByType<HTMLElement>("showCalcInputBtn");
 
 export let selectedJob: JobData | null = null;
@@ -126,6 +128,31 @@ export function JobManagement(): void {
         scrollDownFromTop(calcInputSection.offsetTop);
     });
 
+
+    deleteJobBtn.addEventListener('click', e => {
+        e.preventDefault();
+
+        
+        let startintIndex: number = 0;
+        for (let i = 0; i < jobs.length; i++)
+        {
+            if (jobs[i]?.jobNumber === selectedJob?.jobNumber)
+            {
+                startintIndex = i;
+            }
+        }
+
+        jobs.splice(startintIndex, 1);
+
+        setItem<JobData[]>("jobData", jobs);
+
+        removeUrlParam("job");
+        let newUrl: URL = new URL(window.location.href);
+        
+
+        window.location.href = newUrl.href;
+        
+    })
 
     selectedJob = jobs.find(j => j.jobNumber === Number(url.searchParams.get("job"))) ?? null;
 
