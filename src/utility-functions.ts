@@ -49,4 +49,3 @@ export function scrollDownFromTop(height: number)
             behavior: 'smooth' // optional: 'auto' for instant scroll
         });
 }
-
