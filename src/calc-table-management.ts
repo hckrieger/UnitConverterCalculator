@@ -1,11 +1,10 @@
 import type { CalculationData } from "./data-interfaces";
-import { CalcType } from "./main";
+import { calcInputSection, CalcType } from "./main";
 import { getElementByType, attachChildContent, removeChildrenFrom } from "./utility-functions";
 import { selectedJob } from "./job-management";
 
 const tbody: HTMLTableElement = getElementByType<HTMLTableElement>("dataTableBody");
-
-export let calcDisplaySection: HTMLElement = getElementByType<HTMLElement>("calcDisplaySection")
+export let calcDisplayTable: HTMLElement = getElementByType<HTMLElement>("calcDisplayTable");
 
 function AddRow(data: CalculationData, calcType: CalcType, index: number): void 
 {
@@ -64,14 +63,15 @@ function AddRow(data: CalculationData, calcType: CalcType, index: number): void
 
 export function ReadCalcRowsFromJob(): void 
 {
-    calcDisplaySection.style.display = "block";
+    
     removeChildrenFrom(tbody);
     if (selectedJob !== null)
     {
-
+    
+        calcInputSection.style.display = "none";
         selectedJob.calculations.sort((a, b) => a.id - b.id);
-        if (selectedJob.calculations.length === 0)
-            calcDisplaySection.style.display = "none";
+        if (selectedJob.calculations.length > 0)
+            calcDisplayTable.style.display = "block";
 
         for (let c = 0; c < selectedJob.calculations.length; c++)
         {
@@ -82,7 +82,7 @@ export function ReadCalcRowsFromJob(): void
 
 export function DisplayQuickCalc(data: CalculationData)
 {
-    calcDisplaySection.style.display = "block";
+    calcDisplayTable.style.display = "block";
     removeChildrenFrom(tbody);
 
     AddRow(data, CalcType.QuickCalc, 0);

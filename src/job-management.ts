@@ -2,7 +2,6 @@ import { getElementByType, attachChildContent, removeChildrenFrom, scrollDownFro
 import type { CalculationData, JobData } from "./data-interfaces.ts";
 import { getItem, setItem, removeUrlParam } from "./utility-functions";
 import { url, calcInputSection } from "./main.ts";
-import { calcDisplaySection } from "./calc-table-management.ts";
 
 let addJobBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("addJobBtn");
 let showJobFormBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("showJobFormBtn")
@@ -95,7 +94,7 @@ export function JobManagement(): void {
 
 
         calcInputSection.style.display = "none";
-        calcDisplaySection.style.display = "none";
+      //  calcDisplaySection.style.display = "none";
         
     });
 

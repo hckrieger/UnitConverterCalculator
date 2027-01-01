@@ -1,7 +1,7 @@
 import type { CalculationData } from "./data-interfaces";
 import { getElementByType, attachChildContent, scrollDownFromTop } from "./utility-functions"
 import { calcInputSection, CalcType } from "./main";
-import { ReadCalcRowsFromJob, DisplayQuickCalc, calcDisplaySection } from "./calc-table-management";
+import { ReadCalcRowsFromJob, DisplayQuickCalc, calcDisplayTable } from "./calc-table-management";
 import { selectedJob, LoadJobCalculationToStorage } from "./job-management";
 
 export function CalculationLogic(calcType: CalcType)
@@ -24,12 +24,13 @@ export function CalculationLogic(calcType: CalcType)
             {
                 LoadJobCalculationToStorage(calculationData);
                 ReadCalcRowsFromJob();
+                calcForm.reset();
                 
             } else {
                 DisplayQuickCalc(calculationData);
                 
             }
-
+            
 
 
             // Scroll to the bottom of the page to show the user the results
@@ -39,8 +40,8 @@ export function CalculationLogic(calcType: CalcType)
             const calcDisplayTable: HTMLElement = getElementByType<HTMLElement>("calcDisplayTable");
             calcDisplayTable.scrollLeft = 0;
         }
-        else //If the data is invalid, hide the table and display the errors
-            calcDisplaySection.style.display = "none";
+        // else //If the data is invalid, hide the table and display the errors
+        //     calcDisplaySection.style.display = "none";
         
     });
 
@@ -51,7 +52,7 @@ export function CalculationLogic(calcType: CalcType)
         ClearCalcInputErrors();
         calcForm.reset();
         if (selectedJob === null)
-            calcDisplaySection.style.display = "none";
+            calcDisplayTable.style.display = "none";
         scrollDownFromTop(calcInputSection.offsetTop);
 
     });

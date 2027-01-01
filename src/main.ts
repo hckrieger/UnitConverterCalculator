@@ -1,7 +1,7 @@
 import { CalculationLogic } from "./calculate.ts";
 import { getElementByType } from "./utility-functions.ts";
 import { JobManagement, selectedJob } from "./job-management.ts";
-import { ReadCalcRowsFromJob } from "./calc-table-management.ts";
+import { ReadCalcRowsFromJob, calcDisplayTable } from "./calc-table-management.ts";
 
 
 export enum CalcType
@@ -18,15 +18,11 @@ let calcTypeFromParams: string | null = url.searchParams.get("calcType");
 let quickCalcBtn: HTMLButtonElement | undefined = getElementByType<HTMLButtonElement>("quickCalcBtn");
 let jobCalcBtn: HTMLButtonElement | undefined = getElementByType< HTMLButtonElement>("jobCalcBtn");
 let btns: HTMLButtonElement[] = [quickCalcBtn, jobCalcBtn];
-const calcIdSection: HTMLInputElement = getElementByType<HTMLInputElement>("calcIdSection");
-let jobNameHeaderForm: HTMLElement = getElementByType<HTMLElement>("jobNameHeaderForm");
-let jobNumberHeaderForm: HTMLElement = getElementByType<HTMLElement>("jobNumberHeaderForm");
-let jobHeadersForm: HTMLElement = getElementByType<HTMLElement>("jobHeadersForm");
-
+const calcIdInputSection: HTMLInputElement = getElementByType<HTMLInputElement>("calcIdInputSection");
+export const calcSection: HTMLElement = getElementByType<HTMLElement>("calcSection");
 let jobNameHeaderTable: HTMLElement = getElementByType<HTMLElement>("jobNameHeaderTable");
 let jobNumberHeaderTable: HTMLElement = getElementByType<HTMLElement>("jobNumberHeaderTable");
 let jobHeadersTable: HTMLElement = getElementByType<HTMLElement>("jobHeadersTable");
-
 let showCalcInputBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("showCalcInputBtn");
 
 for (let i = 0; i < btns.length; i++)
@@ -75,11 +71,7 @@ if (getCalcType() === CalcType.JobCalc)
             calcInputSection.style.display = "block";
 
 
-        //make job header display more efficient
-        jobHeadersForm.style.display = "block";
-        jobNameHeaderForm.textContent = selectedJob.jobName;
-        jobNumberHeaderForm.textContent = selectedJob.jobNumber.toString();
-
+        calcDisplayTable.style.display = "none";
         jobHeadersTable.style.display = "block";
         jobNameHeaderTable.textContent = selectedJob.jobName;
         jobNumberHeaderTable.textContent = selectedJob.jobNumber.toString();
@@ -89,20 +81,22 @@ if (getCalcType() === CalcType.JobCalc)
 
         ReadCalcRowsFromJob();
     } else {
-        calcInputSection.style.display = "none";
+        calcSection.style.display = "none";
     }
 
 } else if (getCalcType() === CalcType.QuickCalc) {
     calcInputSection.style.display = "block";
 
-    showCalcInputBtn.classList.add("d-none");
+   // showCalcInputBtn.classList.add("d-none");
+   // calcSection.style.display = "none";
 
+    jobHeadersTable.style.display = "none";
     quickCalcBtn?.classList.add("active");
     jobCalcBtn?.classList.remove("active");
-
+    calcDisplayTable.style.display = "none";
 
     outputRowHeader.deleteCell(0);
-    calcIdSection.style.display = "none";
+    calcIdInputSection.style.display = "none";
 }
 
 function getCalcType() : CalcType
