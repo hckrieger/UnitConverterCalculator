@@ -145,6 +145,8 @@ export function JobManagement(): void {
 
         setItem<JobData[]>("jobData", jobs);
 
+        
+
         removeUrlParam("job");
         let newUrl: URL = new URL(window.location.href);
         
