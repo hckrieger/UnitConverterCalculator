@@ -37,11 +37,12 @@ function showJobList(jobs: JobData[]): void
     jobForm.reset();
 
     let newURL: URL = new URL(window.location.href);
+    removeChildrenFrom(jobsList);
     if (jobs.length > 0)
     {
         jobsListDisplay.style.display = "block";
         
-        removeChildrenFrom(jobsList);
+        
 
         for (let i = 0; i < jobs.length; i++)
         {
