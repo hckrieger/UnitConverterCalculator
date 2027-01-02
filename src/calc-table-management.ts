@@ -26,10 +26,16 @@ function AddRow(data: CalculationData, calcType: CalcType, index: number): void
                             </div>`;
 
 
+
+
     // Add the data to the table row and display it to the user
     if (calcType === CalcType.JobCalc)
     {
-        attachChildContent(tr, "td", "textContent", data.id.toString())
+        let linkUrl: URL = new URL(window.location.href);
+        linkUrl.searchParams.set("id", data.id.toString());
+        let idSelectBtnString: string = `<a class="btn btn-primary btn-sm" href="${linkUrl}">${data.id}</a>`;
+        //attachChildContent(tr, "td", "textContent", (index + 1).toString())
+        attachChildContent(tr, "td", "innerHTML", idSelectBtnString)
     }
     
     attachChildContent(tr, "td", "innerHTML", coreInfo);
@@ -82,6 +88,8 @@ export function ReadCalcRowsFromJob(): void
         }
     }
 }
+
+
 
 export function DisplayQuickCalc(data: CalculationData)
 {
