@@ -182,21 +182,12 @@ export function JobManagement(): void {
 
         setItem<JobData[]>("jobData", jobs);
 
-        
-
-        // let alertDiv: HTMLElement = document.createElement("div");
-        // alertDiv.classList.add("alert", "alert-danger", "mt-2");
-        // alertDiv.setAttribute("role", "alert");
-        // alertDiv.textContent = `${selectedJob?.jobName} - ${selectedJob?.jobNumber} successfully deleted`;
-        // jobsListDisplay.appendChild(alertDiv);
 
         appendAlertToParent(jobsListDisplay, "danger", `${selectedJob?.jobName} - ${selectedJob?.jobNumber} successfully deleted`);
 
         removeUrlParam("job");
-        // let newUrl: URL = new URL(window.location.href);
         
         showJobList(jobs);
-        // window.location.href = newUrl.href;
         calcSection.style.display = "none";
         
     })

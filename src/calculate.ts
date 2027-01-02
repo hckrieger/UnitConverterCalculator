@@ -2,7 +2,7 @@ import type { CalculationData } from "./data-interfaces";
 import { getElementByType, attachChildContent, scrollDownFromTop, appendAlertToParent } from "./utility-functions"
 import { calcInputSection, CalcType } from "./main";
 import { ReadCalcRowsFromJob, DisplayQuickCalc, calcDisplayTable } from "./calc-table-management";
-import { selectedJob, LoadJobCalculationToStorage, jobHeadersTable, setSelectedJob } from "./job-management";
+import { selectedJob, LoadJobCalculationToStorage, jobHeadersTable } from "./job-management";
 
 export function CalculationLogic(calcType: CalcType)
 {
