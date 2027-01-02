@@ -142,7 +142,7 @@ export function JobManagement(): void {
 
             setSelectedJob(job);
             // calcSection.style.display = "block";
-            // calcInputSection.style.display = "block";
+             calcInputSection.style.display = "none";
             // calcDisplayTable.style.display = "none";
             showJobList(jobs);
             
