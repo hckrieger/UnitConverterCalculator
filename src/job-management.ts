@@ -1,6 +1,6 @@
 import { getElementByType, attachChildContent, removeChildrenFrom, scrollDownFromTop, addUrlParam } from "./utility-functions";
 import type { CalculationData, JobData } from "./data-interfaces.ts";
-import { getItem, setItem, removeUrlParam, appendAlertToParent } from "./utility-functions";
+import { getItem, setItem, removeUrlParam, appendAlertToParent, removeAlertFromParent } from "./utility-functions";
 import { url, calcInputSection, calcSection } from "./main.ts";
 import { calcDisplayTable } from "./calc-table-management.ts";
 
@@ -13,7 +13,7 @@ let jobNameInput: HTMLInputElement = getElementByType<HTMLInputElement>("jobName
 let jobNumberInput: HTMLInputElement = getElementByType<HTMLInputElement>("jobNumberInput");
 
 let jobsList: HTMLElement = getElementByType<HTMLElement>("jobsList");
-let jobsListDisplay: HTMLElement = getElementByType<HTMLElement>("jobsListDisplay");
+export let jobsListDisplay: HTMLElement = getElementByType<HTMLElement>("jobsListDisplay");
 
 let jobNumberErrors: HTMLUListElement = getElementByType<HTMLUListElement>("jobNumberErrors");
 let jobNameErrors: HTMLUListElement = getElementByType<HTMLUListElement>("jobNameErrors");
@@ -36,6 +36,7 @@ function showJobList(jobs: JobData[]): void
 {
     jobForm.reset();
 
+    let newURL: URL = new URL(window.location.href);
     if (jobs.length > 0)
     {
         jobsListDisplay.style.display = "block";
@@ -47,18 +48,18 @@ function showJobList(jobs: JobData[]): void
            
             const job: JobData = jobs[i] as JobData;
             
-            const newURL: URL = new URL(url);
-            newURL.searchParams.set("job", job.jobNumber.toString());
+            const linkURL: URL = new URL(url);
+            linkURL.searchParams.set("job", job.jobNumber.toString());
             
             
             let a: HTMLElement = document.createElement("a");
 
             a.classList.add("list-group-item", "list-group-item-action");
-            a.setAttribute("href", newURL.href);
+            a.setAttribute("href", linkURL.href);
             a.textContent = `${job.jobName} - ${job.jobNumber}`;
             jobsList.appendChild(a);
 
-            if (url.searchParams.get("job") === job.jobNumber.toString())
+            if (newURL.searchParams.get("job") === job.jobNumber.toString())
             {
                 a.classList.add("active");
 
@@ -108,7 +109,8 @@ export function JobManagement(): void {
                 jobItemClassList?.remove("active");
         }
         
-
+        removeAlertFromParent(jobsListDisplay);
+        removeAlertFromParent(jobHeadersTable);
         //Toggle the job form when clicking button
         if (jobsFormSection.style.display === "none")
             jobsFormSection.style.display = "block";
@@ -132,7 +134,7 @@ export function JobManagement(): void {
             setItem<JobData[]>("jobData", jobs);
 
             //Set the job number as url parameter
-            addUrlParam("job", job.jobNumber.toString());
+           // addUrlParam("job", job.jobNumber.toString());
             
             appendAlertToParent(jobsListDisplay, "success",  `${job?.jobName} - ${job?.jobNumber} successfully added`);
             jobsFormSection.style.display = "none";
@@ -150,6 +152,9 @@ export function JobManagement(): void {
 
     showCalcInputBtn.addEventListener('click', e => {
         e.preventDefault();
+
+        removeAlertFromParent(jobsListDisplay);
+        removeAlertFromParent(jobHeadersTable);
 
         if (calcInputSection.style.display === "none")
             calcInputSection.style.display = "block";

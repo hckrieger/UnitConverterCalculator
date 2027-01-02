@@ -1,7 +1,7 @@
 import type { CalculationData } from "./data-interfaces";
 import { calcInputSection, CalcType } from "./main";
-import { getElementByType, attachChildContent, removeChildrenFrom } from "./utility-functions";
-import { selectedJob } from "./job-management";
+import { getElementByType, attachChildContent, removeChildrenFrom, removeAlertFromParent } from "./utility-functions";
+import { jobsListDisplay, selectedJob } from "./job-management";
 
 const tbody: HTMLTableElement = getElementByType<HTMLTableElement>("dataTableBody");
 export let calcDisplayTable: HTMLElement = getElementByType<HTMLElement>("calcDisplayTable");
@@ -71,6 +71,7 @@ export function ReadCalcRowsFromJob(): void
     {
         
         calcInputSection.style.display = "none";
+        removeAlertFromParent(jobsListDisplay);
         selectedJob.calculations.sort((a, b) => a.id - b.id);
         if (selectedJob.calculations.length > 0)
             calcDisplayTable.style.display = "block";
