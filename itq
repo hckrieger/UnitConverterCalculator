@@ -1,0 +1,13 @@
+[1mdiff --git a/src/calc-table-management.ts b/src/calc-table-management.ts[m
+[1mindex 36be220..c54cac2 100644[m
+[1m--- a/src/calc-table-management.ts[m
+[1m+++ b/src/calc-table-management.ts[m
+[36m@@ -33,7 +33,7 @@[m [mfunction AddRow(data: CalculationData, calcType: CalcType, index: number): void[m
+     {[m
+         let linkUrl: URL = new URL(window.location.href);[m
+         linkUrl.searchParams.set("id", data.id.toString());[m
+[31m-        let idSelectBtnString: string = `<a class="btn btn-primary btn-sm" href="${linkUrl}">${data.id}</a>`;[m
+[32m+[m[32m        let idSelectBtnString: string = `<a class="btn btn-dark btn-sm" href="${linkUrl}">${data.id}</a>`;[m
+         //attachChildContent(tr, "td", "textContent", (index + 1).toString())[m
+         attachChildContent(tr, "td", "innerHTML", idSelectBtnString)[m
+     }[m

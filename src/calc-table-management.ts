@@ -33,7 +33,7 @@ function AddRow(data: CalculationData, calcType: CalcType, index: number): void
     {
         let linkUrl: URL = new URL(window.location.href);
         linkUrl.searchParams.set("id", data.id.toString());
-        let idSelectBtnString: string = `<a class="btn btn-primary btn-sm" href="${linkUrl}">${data.id}</a>`;
+        let idSelectBtnString: string = `<a class="btn btn-dark btn-sm" href="${linkUrl}">${data.id}</a>`;
         //attachChildContent(tr, "td", "textContent", (index + 1).toString())
         attachChildContent(tr, "td", "innerHTML", idSelectBtnString)
     }
