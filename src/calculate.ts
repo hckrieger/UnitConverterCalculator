@@ -1,8 +1,8 @@
 import type { CalculationData } from "./data-interfaces";
-import { getElementByType, attachChildContent, scrollDownFromTop } from "./utility-functions"
+import { getElementByType, attachChildContent, scrollDownFromTop, appendAlertToParent } from "./utility-functions"
 import { calcInputSection, CalcType } from "./main";
 import { ReadCalcRowsFromJob, DisplayQuickCalc, calcDisplayTable } from "./calc-table-management";
-import { selectedJob, LoadJobCalculationToStorage } from "./job-management";
+import { selectedJob, LoadJobCalculationToStorage, jobHeadersTable, setSelectedJob } from "./job-management";
 
 export function CalculationLogic(calcType: CalcType)
 {
@@ -22,23 +22,24 @@ export function CalculationLogic(calcType: CalcType)
         {
             if (calcType === CalcType.JobCalc)
             {
+                //Set the selected job to the current job
+                appendAlertToParent(jobHeadersTable, "success", `Calculation with id ${calculationData.id} and total ${calculationData.total} successfully added`);
                 LoadJobCalculationToStorage(calculationData);
                 ReadCalcRowsFromJob();
                 calcForm.reset();
                 
             } else {
                 DisplayQuickCalc(calculationData);
-                
+                scrollDownFromTop(document.body.scrollHeight);
+
+                calcDisplayTable.scrollLeft = 0;
             }
             
 
 
             // Scroll to the bottom of the page to show the user the results
             // And scroll the table to the left to show the user the first column of data
-            scrollDownFromTop(document.body.scrollHeight);
 
-            const calcDisplayTable: HTMLElement = getElementByType<HTMLElement>("calcDisplayTable");
-            calcDisplayTable.scrollLeft = 0;
         }
         // else //If the data is invalid, hide the table and display the errors
         //     calcDisplaySection.style.display = "none";

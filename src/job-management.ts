@@ -1,7 +1,8 @@
-import { getElementByType, attachChildContent, removeChildrenFrom, scrollDownFromTop } from "./utility-functions";
+import { getElementByType, attachChildContent, removeChildrenFrom, scrollDownFromTop, addUrlParam } from "./utility-functions";
 import type { CalculationData, JobData } from "./data-interfaces.ts";
-import { getItem, setItem, removeUrlParam } from "./utility-functions";
-import { url, calcInputSection } from "./main.ts";
+import { getItem, setItem, removeUrlParam, appendAlertToParent } from "./utility-functions";
+import { url, calcInputSection, calcSection } from "./main.ts";
+import { calcDisplayTable } from "./calc-table-management.ts";
 
 let addJobBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("addJobBtn");
 let showJobFormBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("showJobFormBtn")
@@ -16,6 +17,10 @@ let jobsListDisplay: HTMLElement = getElementByType<HTMLElement>("jobsListDispla
 
 let jobNumberErrors: HTMLUListElement = getElementByType<HTMLUListElement>("jobNumberErrors");
 let jobNameErrors: HTMLUListElement = getElementByType<HTMLUListElement>("jobNameErrors");
+
+let jobNameHeaderTable: HTMLElement = getElementByType<HTMLElement>("jobNameHeaderTable");
+let jobNumberHeaderTable: HTMLElement = getElementByType<HTMLElement>("jobNumberHeaderTable");
+export let jobHeadersTable: HTMLElement = getElementByType<HTMLElement>("jobHeadersTable");
 
 let deleteJobBtn: HTMLButtonElement = getElementByType<HTMLButtonElement>("deleteJobBtn");
 
@@ -66,6 +71,25 @@ function showJobList(jobs: JobData[]): void
     } 
 }
 
+export function setSelectedJob(job: JobData): void
+{
+    selectedJob = job;
+    calcSection.style.display = "block";
+    jobNameHeaderTable.textContent = job.jobName;
+    jobNumberHeaderTable.textContent = job.jobNumber.toString();
+    calcInputSection.style.display = "block";
+
+    if (selectedJob.calculations.length > 0)
+        calcDisplayTable.style.display = "block";
+    else 
+        calcDisplayTable.style.display = "none";
+    addUrlParam("job", job.jobNumber.toString());
+}
+
+            // calcSection.style.display = "block";
+            // calcInputSection.style.display = "block";
+            // calcDisplayTable.style.display = "none";
+
 export function JobManagement(): void {
 
     jobs = getItem<JobData[] | null>("jobData") ?? [];
@@ -76,8 +100,7 @@ export function JobManagement(): void {
         e.preventDefault();
         
         removeUrlParam("job");
-        
-
+        calcSection.style.display = "none";
         for (let i = 0; i < jobsList.children.length; i++)
         {
             let jobItemClassList = jobsList.children.item(i)?.classList;
@@ -109,8 +132,17 @@ export function JobManagement(): void {
             setItem<JobData[]>("jobData", jobs);
 
             //Set the job number as url parameter
-            url.searchParams.set("job", job.jobNumber.toString());
-            window.location.href = url.href;
+            addUrlParam("job", job.jobNumber.toString());
+            
+            appendAlertToParent(jobsListDisplay, "success",  `${job?.jobName} - ${job?.jobNumber} successfully added`);
+            jobsFormSection.style.display = "none";
+
+            setSelectedJob(job);
+            // calcSection.style.display = "block";
+            // calcInputSection.style.display = "block";
+            // calcDisplayTable.style.display = "none";
+            showJobList(jobs);
+            
         }
 
 
@@ -147,18 +179,32 @@ export function JobManagement(): void {
 
         
 
-        removeUrlParam("job");
-        let newUrl: URL = new URL(window.location.href);
-        
+        // let alertDiv: HTMLElement = document.createElement("div");
+        // alertDiv.classList.add("alert", "alert-danger", "mt-2");
+        // alertDiv.setAttribute("role", "alert");
+        // alertDiv.textContent = `${selectedJob?.jobName} - ${selectedJob?.jobNumber} successfully deleted`;
+        // jobsListDisplay.appendChild(alertDiv);
 
-        window.location.href = newUrl.href;
+        appendAlertToParent(jobsListDisplay, "danger", `${selectedJob?.jobName} - ${selectedJob?.jobNumber} successfully deleted`);
+
+        removeUrlParam("job");
+        // let newUrl: URL = new URL(window.location.href);
+        
+        showJobList(jobs);
+        // window.location.href = newUrl.href;
+        calcSection.style.display = "none";
         
     })
 
     selectedJob = jobs.find(j => j.jobNumber === Number(url.searchParams.get("job"))) ?? null;
 
+    if (selectedJob !== null)
+        setSelectedJob(selectedJob);
+    
   
 }
+ 
+
 
 function ValidateJobForm(job: JobData): boolean
 {

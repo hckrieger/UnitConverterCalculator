@@ -65,9 +65,11 @@ export function ReadCalcRowsFromJob(): void
 {
     
     removeChildrenFrom(tbody);
+
+
     if (selectedJob !== null)
     {
-    
+        
         calcInputSection.style.display = "none";
         selectedJob.calculations.sort((a, b) => a.id - b.id);
         if (selectedJob.calculations.length > 0)

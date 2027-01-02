@@ -42,6 +42,14 @@ export function removeUrlParam(param: string): void
     window.history.replaceState({}, '', url.toString());
 }
 
+export function addUrlParam(param: string, value: string): void
+{
+            //Set the job number as url parameter
+        let url = new URL(window.location.href);
+        url.searchParams.set(param, value);
+        window.history.replaceState(null, "", url.toString());
+}
+
 export function scrollDownFromTop(height: number)
 {
         window.scrollTo({
@@ -49,3 +57,28 @@ export function scrollDownFromTop(height: number)
             behavior: 'smooth' // optional: 'auto' for instant scroll
         });
 }
+
+export function appendAlertToParent(parent: HTMLElement, alertKind: "danger" | "success", message: string)
+{
+    removeAlertFromParent(parent);
+    let alert: HTMLElement = document.createElement("div");
+    alert.classList.add("alert", `alert-${alertKind}`, "mt-2");
+    alert.setAttribute("role", "alert");
+    alert.textContent = message;
+    parent.appendChild(alert);
+}
+
+export function removeAlertFromParent(parent: HTMLElement)
+{
+    for (let i = 0; i < parent.children.length; i++)
+    {
+        let childElement: Element | null = parent.children.item(i);
+        if (childElement?.classList.contains("alert"))
+        {
+            if (childElement !== null)
+                parent.removeChild(childElement);
+        }
+    }   
+}
+
+
